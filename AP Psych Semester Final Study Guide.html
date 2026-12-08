@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Psychology Semester Final Study Guide</title>
+<style>
+:root{
+  --pine:#123d2a; --pine2:#1d5c3f; --berry:#a8201a; --berry2:#c8352c; --gold:#c9971c; --gold2:#f2d27a;
+  --snow:#fdfaf3; --ink:#1f2a24; --muted:#56645b; --card:#ffffff; --line:#e4dccb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+a{color:var(--berry)}
+
+/* ---------- header ---------- */
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse at top,#1f6b48 0%,var(--pine) 60%,#0b2619 100%);color:#fff;text-align:center;padding:70px 20px 90px}
+.lights{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-around;
+  background:radial-gradient(ellipse 60% 30px at 50% -10px,transparent 96%,#0d2a1d 97%,#0d2a1d 100%,transparent 101%) 0 0/120px 46px repeat-x}
+.lights span{width:13px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:18px;animation:twinkle 2.4s infinite ease-in-out}
+.lights span:nth-child(4n+1){background:#ff4d4d;color:#ff4d4d}
+.lights span:nth-child(4n+2){background:#ffd54d;color:#ffd54d;animation-delay:.6s}
+.lights span:nth-child(4n+3){background:#4dff88;color:#4dff88;animation-delay:1.2s}
+.lights span:nth-child(4n+4){background:#6ec3ff;color:#6ec3ff;animation-delay:1.8s}
+@keyframes twinkle{0%,100%{opacity:1;box-shadow:0 0 12px 3px currentColor}50%{opacity:.45;box-shadow:none}}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-20px;color:#fff;opacity:.85;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(560px) rotate(360deg)}}
+header .kicker{letter-spacing:.25em;text-transform:uppercase;font-size:13px;color:var(--gold2)}
+header h1{font-size:clamp(32px,6vw,56px);margin:10px 0 6px}
+header p{max-width:640px;margin:0 auto;color:#e7efe9}
+header p.note{max-width:600px;margin:18px auto 0;padding:10px 16px;border:1px dashed var(--gold2);border-radius:10px;background:rgba(255,255,255,.08);font-size:15px;color:#fff}
+.ribbon{position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(45deg,var(--berry) 0 18px,#fff 18px 26px,var(--berry2) 26px 44px,#fff 44px 52px)}
+
+main{max-width:980px;margin:0 auto;padding:30px 20px 60px}
+section{margin:46px 0}
+h2{font-size:30px;color:var(--pine);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+h2 .star{color:var(--gold)}
+
+/* ---------- at a glance ---------- */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tag{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px 18px;box-shadow:0 2px 0 var(--line)}
+.tag::before{content:"";position:absolute;top:14px;right:14px;width:12px;height:12px;border-radius:50%;border:3px solid var(--gold)}
+.tag b{display:block;font-family:Georgia,serif;font-size:22px;color:var(--berry)}
+.tag span{color:var(--muted);font-size:15px}
+
+/* ---------- advent calendar nav ---------- */
+.advent{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.door{position:relative;display:block;text-decoration:none;color:#fff;border-radius:10px;padding:14px 12px 12px;min-height:104px;
+  background:linear-gradient(160deg,var(--pine2),var(--pine));border:2px solid var(--gold);transition:transform .15s}
+.door:nth-child(even){background:linear-gradient(160deg,var(--berry2),var(--berry))}
+.door:hover,.door:focus-visible{transform:translateY(-3px) rotate(-1deg)}
+.door .num{font-family:Georgia,serif;font-size:30px;color:var(--gold2);line-height:1}
+.door .name{font-size:14px;line-height:1.3;margin-top:6px;display:block}
+.door .done{position:absolute;top:8px;right:10px;font-size:18px;display:none}
+.door.is-done .done{display:block}
+.door.final-door{background:linear-gradient(160deg,#e3b13a,var(--gold));color:#2a1d02;border-color:var(--berry);box-shadow:0 0 0 3px var(--gold2)}
+.door.final-door .num{color:var(--berry)}
+.door.final-door .go{position:absolute;right:10px;bottom:8px;font-size:13px;font-weight:700;color:var(--berry)}
+.progress{margin:14px 0 0;font-size:15px;color:var(--muted)}
+.bar{height:12px;background:#ece5d4;border-radius:8px;overflow:hidden;margin-top:6px}
+.bar div{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--berry) 0 10px,#fff 10px 14px);transition:width .4s}
+
+/* ---------- topic cards ---------- */
+.unit-banner{background:var(--pine);color:#fff;border-radius:12px;padding:14px 20px;margin:50px 0 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.unit-banner h2{color:#fff;margin:0;font-size:26px}
+.unit-banner span{color:var(--gold2);font-size:15px}
+.topic{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--berry);border-radius:12px;padding:22px 24px;margin:22px 0;scroll-margin-top:14px}
+.topic:nth-of-type(even){border-top-color:var(--pine2)}
+.topic h3{font-size:24px;margin:0 0 2px;color:var(--pine)}
+.topic h3 .code{color:var(--berry);margin-right:6px}
+.big{font-size:18px;background:#fbf6e9;border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px;margin:12px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:720px){.cols{grid-template-columns:1fr}}
+.topic h4{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--berry);margin:16px 0 6px}
+dl{margin:0}
+dt{font-weight:700;color:var(--pine)}
+dd{margin:0 0 8px 0;color:#36433b}
+ul{margin:0;padding-left:20px} li{margin:4px 0}
+.quick{background:#eef5f0;border-radius:8px;padding:10px 14px;margin-top:14px}
+.trap{color:#36433b}
+.trap b{color:var(--berry)}
+.mine{display:flex;align-items:center;gap:8px;margin-top:18px;font-weight:600;color:var(--pine);cursor:pointer;width:fit-content}
+.mine input{width:20px;height:20px;accent-color:var(--berry)}
+
+/* ---------- practice ---------- */
+.practice{margin-top:16px;border-top:2px dashed var(--line);padding-top:12px}
+.pq{margin:12px 0}
+.pq p{margin:0 0 6px;font-weight:600}
+.pq ol{list-style:upper-alpha;margin:0 0 6px;padding-left:28px}
+details{background:#fff7f6;border:1px solid #f0c9c5;border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;color:var(--berry);font-weight:700}
+details[open]{background:#f3faf5;border-color:#b8dcc4}
+details[open] summary{color:var(--pine2)}
+
+table.mathy{border-collapse:collapse;width:100%;background:#fff}
+table.mathy th,table.mathy td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.mathy th{background:var(--pine);color:#fff;font-weight:600}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.charts div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.charts b{color:var(--berry)}
+
+footer{background:var(--pine);color:#dfe9e2;text-align:center;padding:26px 20px;font-size:15px}
+footer .tree{font-size:30px}
+@media (prefers-reduced-motion:reduce){.snow,.lights span{animation:none}.snow{display:none}}
+@media print{header{padding:30px}.snow,.lights,.advent,.progress,.mine{display:none}details{border:none;padding:0}details>*{display:block}.topic{break-inside:avoid}}
+
+/* ---------- practice test view ---------- */
+#quizView{--ok:#1d7a45;--okbg:#e8f6ed;--bad:#b3261e;--badbg:#fdecea}
+.backbtn{display:inline-block;margin-bottom:12px;background:none;border:2px solid var(--berry);color:var(--berry);border-radius:20px;padding:6px 16px;font:600 15px "Segoe UI",sans-serif;cursor:pointer;text-decoration:none}
+.backbtn:hover{background:var(--berry);color:#fff}
+#quizView h2.qtitle{font-size:34px;color:var(--pine);margin:6px 0 12px}
+#quizView .howto{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:14px 18px}
+#quizView .howto ul{margin:6px 0 0;padding-left:20px}
+#quizView .counter{position:sticky;top:0;z-index:5;background:var(--pine);color:#fff;border-radius:0 0 10px 10px;padding:8px 16px;margin:18px 0 0;display:flex;justify-content:space-between;align-items:center;font-size:15px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+#quizView .counter b{color:var(--gold2)}
+#quizView .set{background:#fff;border:1px solid var(--line);border-top:6px solid var(--berry);border-radius:12px;padding:20px 22px;margin:26px 0}
+#quizView .set:nth-of-type(even){border-top-color:var(--pine2)}
+#quizView .set h3{font-size:22px;color:var(--pine);margin:0 0 4px}
+#quizView .refer{font-size:14px;color:var(--muted);margin:0 0 10px}
+#quizView .stim{background:#f7f3e8;border-left:4px solid var(--gold);border-radius:6px;padding:10px 16px;margin-bottom:8px}
+#quizView .stim p{margin:6px 0}
+#quizView table{border-collapse:collapse;margin:8px 0;background:#fff}
+#quizView th,#quizView td{border:1px solid #c9c0ad;padding:5px 12px;text-align:left}
+#quizView th{background:var(--pine);color:#fff;font-weight:600}
+#quizView caption{font-weight:700;padding:4px;text-align:left}
+#quizView .q{margin:20px 0 6px;padding-top:14px;border-top:1px dashed var(--line);scroll-margin-top:60px}
+#quizView .stem{font-weight:600;margin:0 0 8px}
+#quizView .num{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--berry);color:#fff;font-family:Georgia,serif;margin-right:8px;font-size:15px}
+#quizView .choices{display:grid;gap:7px}
+#quizView .choice{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:2px solid var(--line);border-radius:9px;padding:9px 12px;font:inherit;color:inherit;cursor:pointer;transition:border-color .12s,background .12s}
+#quizView .choice:hover{border-color:var(--gold)}
+#quizView .let{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-weight:700;font-size:14px}
+#quizView .choice.sel{border-color:var(--pine2);background:#eef5f0}
+#quizView .choice.sel .let{background:var(--pine2);border-color:var(--pine2);color:#fff}
+#quizView .graded .choice{cursor:default}
+#quizView .graded .choice:hover{border-color:var(--line)}
+#quizView .choice.right{border-color:var(--ok);background:var(--okbg)}
+#quizView .choice.right .let{background:var(--ok);border-color:var(--ok);color:#fff}
+#quizView .choice.wrong{border-color:var(--bad);background:var(--badbg)}
+#quizView .choice.wrong .let{background:var(--bad);border-color:var(--bad);color:#fff}
+#quizView .fb{display:none;margin-top:8px;border-radius:8px;padding:10px 14px;font-size:16px}
+#quizView .fb.show{display:block}
+#quizView .fb.good{background:var(--okbg);border:1px solid #9fd3b2;color:#174d30}
+#quizView .fb.miss{background:var(--badbg);border:1px solid #efb3ad;color:#5e1612}
+#quizView .tp{font-size:13px;opacity:.85}
+#quizView .actions{text-align:center;margin:34px 0 10px}
+#quizView .btn{font:600 18px/1 Georgia,serif;border:none;border-radius:30px;padding:16px 34px;cursor:pointer;color:#fff;background:linear-gradient(160deg,var(--berry2),var(--berry));box-shadow:0 4px 0 #6d140f}
+#quizView .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #6d140f}
+#quizView .btn.green{background:linear-gradient(160deg,var(--pine2),var(--pine));box-shadow:0 4px 0 #08200f}
+#quizView .testtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#quizView .testtabs a{padding:7px 14px;border-radius:20px;border:2px solid var(--pine2);color:var(--pine);text-decoration:none;font-weight:600;font-size:15px;background:#fff}
+#quizView .testtabs a.on{background:var(--pine2);color:#fff}
+#quizView .warn{color:var(--bad);font-weight:600;min-height:24px;margin-top:10px}
+#results{display:none;background:#fff;border:3px solid var(--gold);border-radius:14px;padding:22px 24px;margin:26px 0;text-align:center;scroll-margin-top:20px}
+#results.show{display:block}
+#results .big{font-family:Georgia,serif;font-size:54px;color:var(--berry);line-height:1;background:none;border:none;padding:0;margin:0}
+#results .msg{font-size:19px;margin:8px 0 14px}
+#results .topics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+#results .topics span{border-radius:20px;padding:4px 12px;font-size:14px;border:1px solid var(--line)}
+#results .t-ok{background:var(--okbg);border-color:#9fd3b2}
+#results .t-miss{background:var(--badbg);border-color:#efb3ad}
+#results .missed{text-align:left;margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="snow" aria-hidden="true" id="snow"></div>
+  <div class="kicker">AP Psychology</div>
+  <h1>Semester Final Study Guide</h1>
+  <p>Unit 1: Biological Bases of Behavior and Unit 2: Cognition. Open one door a day, unwrap the practice answers, and check off each topic once your brain has it stored in long-term memory.</p>
+  <p class="note">&#128221; <b>This guide is a starting place, not the whole story.</b> Use your class notes for the full detail on every topic.</p>
+  <div class="ribbon"></div>
+</header>
+
+<main id="guideView">
+
+<section id="glance">
+  <h2><span class="star">&#9733;</span> The Exam at a Glance</h2>
+  <div class="glance">
+    <div class="tag"><b>60 questions</b><span>Multiple choice, four answer choices each (A-D), answered on the Google Form scantron.</span></div>
+    <div class="tag"><b>About 72 minutes</b><span>That's AP pace: the real exam gives 90 minutes for 75 questions, or about 72 seconds per question.</span></div>
+    <div class="tag"><b>30 + 30</b><span>About 30 questions from Unit 1 (Biological Bases) and 30 from Unit 2 (Cognition).</span></div>
+    <div class="tag"><b>Research sets</b><span>Like the AP exam, some questions describe a study or show a graph. Expect variables, research methods, ethics, and stats.</span></div>
+  </div>
+  <h4 style="color:var(--berry);letter-spacing:.12em;text-transform:uppercase;font-size:14px;margin:22px 0 6px">How to attack an AP Psych question</h4>
+  <ol>
+    <li><b>Read the question stem first</b>, then the scenario, so you know what to hunt for.</li>
+    <li><b>Name the concept</b> before looking at the choices ("this is a heuristic question").</li>
+    <li><b>Underline the clue words</b>: <i>randomly assigned</i> means experiment; <i>a year later</i> or <i>after the injury</i> are timing clues; <i>can't produce speech</i> points to a brain area.</li>
+    <li><b>Find the IV and DV</b> in any study: what did the researcher change, and what did they measure?</li>
+    <li><b>Eliminate</b> choices that are true in general but don't match <i>this</i> scenario, and watch for look-alike pairs (proactive/retroactive, rods/cones, assimilation/accommodation).</li>
+  </ol>
+</section>
+
+<section id="calendar">
+  <h2><span class="star">&#9733;</span> Advent Calendar of Topics</h2>
+  <div class="advent" id="advent">
+    <a class="door" href="#t11"><span class="num">1.1</span><span class="name">Heredity &amp; Environment</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t12"><span class="num">1.2</span><span class="name">Overview of the Nervous System</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t13"><span class="num">1.3</span><span class="name">The Neuron &amp; Neural Firing</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t14"><span class="num">1.4</span><span class="name">The Brain</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t15"><span class="num">1.5</span><span class="name">Sleep</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t16"><span class="num">1.6</span><span class="name">Sensation</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t21"><span class="num">2.1</span><span class="name">Perception</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t22"><span class="num">2.2</span><span class="name">Thinking &amp; Decision-Making</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t23"><span class="num">2.3</span><span class="name">Introduction to Memory</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t24"><span class="num">2.4</span><span class="name">Encoding Memories</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t25"><span class="num">2.5</span><span class="name">Storing Memories</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t26"><span class="num">2.6</span><span class="name">Retrieving Memories</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t27"><span class="num">2.7</span><span class="name">Forgetting &amp; Memory Errors</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#t28"><span class="num">2.8</span><span class="name">Intelligence &amp; Achievement</span><span class="done">&#127873;</span></a>
+    <a class="door" href="#tRM"><span class="num">&#9733;</span><span class="name">Research Methods &amp; Stats</span><span class="done">&#127873;</span></a>
+    <a class="door final-door" href="#practice"><span class="num">&#127876;</span><span class="name"><b>Practice Test 1</b><br>AP-style sets, scored for you</span></a>
+    <a class="door final-door" href="#practice2"><span class="num">&#127873;</span><span class="name"><b>Practice Test 2</b><br>Final exam format, 30 questions</span></a>
+    <a class="door final-door" href="#practice3"><span class="num">&#11088;</span><span class="name"><b>Practice Test 3</b><br>Final exam format, 30 questions</span></a>
+  </div>
+  <div class="progress"><span id="progtext">0 of 15 topics checked off</span><div class="bar"><div id="progbar"></div></div></div>
+</section>
+
+<!-- ======================= UNIT 1 ======================= -->
+<div class="unit-banner"><h2>Unit 1: Biological Bases of Behavior</h2><span>about 30 questions</span></div>
+
+<article class="topic" id="t11">
+  <h3><span class="code">1.1</span>Interaction of Heredity and Environment</h3>
+  <div class="big">Behavior comes from <b>nature</b> (inherited, genetic predispositions) <b>interacting with nurture</b> (family, education, culture, and every other experience). It's almost never one or the other.</div>
+  <div class="cols">
+    <div><h4>Key Terms</h4><dl>
+      <dt>Evolutionary perspective</dt><dd>Explains behavior by <b>natural selection</b>: traits that helped ancestors survive and reproduce get passed on.</dd>
+      <dt>Eugenics</dt><dd>The misuse of evolutionary ideas to discriminate against groups of people, for example through forced sterilization.</dd>
+      <dt>Twin studies</dt><dd>Compare identical twins (100% shared genes) with fraternal twins (about 50%). More similarity in identical twins points to heredity.</dd>
+      <dt>Adoption studies</dt><dd>Is the child more like the biological parents (genes) or the adoptive parents (environment)?</dd>
+      <dt>Family studies</dt><dd>Does a trait show up more among close relatives?</dd>
+    </dl></div>
+    <div><h4>Watch Out</h4><ul class="trap">
+      <li><b>Trap:</b> "Heritable" means genes decide it. Genes predispose; environment still shapes the outcome.</li>
+      <li><b>Strongest evidence for genes:</b> identical twins <i>raised apart</i> who are still very similar.</li>
+      <li><b>Strongest evidence for environment:</b> adopted children who resemble their adoptive family.</li>
+      <li><b>Out of scope:</b> genotype, phenotype, DNA, and dominant/recessive genes.</li>
+    </ul>
+    <div class="quick"><b>Quick test:</b> Different genes but the same house? That tests <b>environment</b>. The same genes but different houses? That tests <b>heredity</b>.</div></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>Which finding would provide the strongest evidence that a trait is influenced by heredity?</p>
+      <ol><li>Fraternal twins raised together are very similar on the trait.</li><li>Adopted siblings raised together are very similar on the trait.</li><li>Identical twins raised in different homes are very similar on the trait.</li><li>Nontwin siblings are more similar than strangers.</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>C. Identical genes but different environments, and they're still alike, so genes are the best explanation.</details></div>
+    <div class="pq"><p>An evolutionary psychologist would most likely explain humans' fear of snakes as</p>
+      <ol><li>a behavior learned from watching parents</li><li>a predisposition that helped ancestors survive and reproduce</li><li>the result of eugenics</li><li>a random genetic mistake with no survival value</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>B. Natural selection favors traits that increase survival and reproductive success.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t11"> I've got 1.1 wrapped up</label>
+</article>
+
+<article class="topic" id="t12">
+  <h3><span class="code">1.2</span>Overview of the Nervous System</h3>
+  <div class="big">The <b>central nervous system</b> (brain and spinal cord) is headquarters. The <b>peripheral nervous system</b> carries messages between the CNS and the rest of the body.</div>
+  <table class="mathy">
+    <tr><th>Division</th><th>What it does</th><th>Example</th></tr>
+    <tr><td><b>Somatic</b> (PNS)</td><td>Voluntary movement of skeletal muscles</td><td>Throwing a snowball</td></tr>
+    <tr><td><b>Autonomic</b> (PNS)</td><td>Involuntary, automatic functions</td><td>Heart rate, digestion, breathing</td></tr>
+    <tr><td>&nbsp;&nbsp;&rarr; <b>Sympathetic</b></td><td>Arouses: fight-or-flight</td><td>Racing heart, dilated pupils, digestion slows</td></tr>
+    <tr><td>&nbsp;&nbsp;&rarr; <b>Parasympathetic</b></td><td>Calms: rest-and-digest; returns the body to normal</td><td>Heart slows after the scare passes</td></tr>
+  </table>
+  <div class="cols" style="margin-top:10px">
+    <div><h4>Watch Out</h4><ul class="trap">
+      <li><b>Trap:</b> The spinal cord is part of the PNS. It's <b>CNS</b>.</li>
+      <li><b>Trap:</b> "Autonomic" sounds like "automatic," and that's the right idea. Don't mix it up with <i>somatic</i> (voluntary).</li>
+    </ul></div>
+    <div class="quick"><b>Memory trick:</b> <b>S</b>ympathetic = <b>S</b>tress. <b>P</b>arasympathetic = <b>P</b>eace (it brings you back down).</div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>After a near-miss on an icy road, Sam's heart rate and breathing slowly return to normal. Which part of the nervous system is most responsible?</p>
+      <ol><li>Somatic nervous system</li><li>Sympathetic nervous system</li><li>Central nervous system</li><li>Parasympathetic nervous system</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>D. The parasympathetic division calms the body after fight-or-flight.</details></div>
+    <div class="pq"><p>Choosing to wave to a friend across the street is controlled by the</p>
+      <ol><li>somatic nervous system</li><li>autonomic nervous system</li><li>sympathetic nervous system</li><li>parasympathetic nervous system</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>A. Voluntary movement of skeletal muscles is somatic.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t12"> I've got 1.2 wrapped up</label>
+</article>
+
+<article class="topic" id="t13">
+  <h3><span class="code">1.3</span>The Neuron and Neural Firing</h3>
+  <div class="big"><b>Neurons</b> send messages; <b>glial cells</b> support them (structure, insulation, communication, and waste removal). A neuron fires an <b>action potential</b> when it reaches <b>threshold</b>, and it fires <b>all-or-none</b>.</div>
+  <div class="cols">
+    <div><h4>Neural Firing Steps</h4><dl>
+      <dt>Resting potential</dt><dd>The neuron is waiting, negatively charged inside.</dd>
+      <dt>Threshold &rarr; depolarization</dt><dd>Enough stimulation flips the charge, and the action potential travels down the axon.</dd>
+      <dt>All-or-none</dt><dd>It fires completely or not at all. A stronger stimulus means <i>more frequent</i> firing, not a bigger one.</dd>
+      <dt>Refractory period</dt><dd>A brief reset when the neuron <i>can't</i> fire again.</dd>
+      <dt>Reuptake</dt><dd>The sending neuron reabsorbs leftover neurotransmitter.</dd>
+      <dt>Reflex arc</dt><dd>Sensory neuron &rarr; interneuron (spinal cord) &rarr; motor neuron. The hand pulls back before the brain knows.</dd>
+      <dt>Disorders</dt><dd><b>Multiple sclerosis</b> (damaged myelin slows signals) and <b>myasthenia gravis</b> (muscle signals blocked, causing weakness).</dd>
+    </dl></div>
+    <div><h4>Neurotransmitters (only these 8)</h4><ul>
+      <li><b>Dopamine</b>: reward, motivation, movement</li>
+      <li><b>Serotonin</b>: mood, hunger, sleep</li>
+      <li><b>Norepinephrine</b>: alertness, arousal</li>
+      <li><b>Glutamate</b>: main <i>excitatory</i> one; learning and memory</li>
+      <li><b>GABA</b>: main <i>inhibitory</i> one; calms firing</li>
+      <li><b>Endorphins</b>: natural pain relief and pleasure</li>
+      <li><b>Substance P</b>: pain signals</li>
+      <li><b>Acetylcholine</b>: muscle movement and memory (low in Alzheimer's)</li></ul>
+      <h4>Hormones (only these 5)</h4>
+      <p style="margin:0"><b>Adrenaline</b> (fight-or-flight energy), <b>leptin</b> ("I'm full"), <b>ghrelin</b> ("I'm hungry"), <b>melatonin</b> (sleepiness), <b>oxytocin</b> (bonding and trust).</p></div>
+  </div>
+  <h4>Psychoactive Drugs</h4>
+  <table class="mathy">
+    <tr><th>Category</th><th>Effect on neural activity</th><th>Example</th></tr>
+    <tr><td><b>Stimulants</b></td><td>Increase it</td><td>Caffeine, cocaine</td></tr>
+    <tr><td><b>Depressants</b></td><td>Decrease it</td><td>Alcohol</td></tr>
+    <tr><td><b>Hallucinogens</b></td><td>Distort perception and/or cognition</td><td>Marijuana</td></tr>
+    <tr><td><b>Opioids</b></td><td>Relieve pain</td><td>Heroin</td></tr>
+  </table>
+  <ul style="margin-top:8px"><li><b>Agonist</b> mimics or boosts a neurotransmitter, encouraging firing. <b>Antagonist</b> blocks it, discouraging firing. <b>Reuptake inhibitor</b> keeps the neurotransmitter in the synapse longer (SSRIs do this with serotonin).</li>
+    <li><b>Tolerance</b>: you need more of the drug for the same effect. <b>Addiction</b>: compulsive use. <b>Withdrawal</b>: symptoms when the drug stops.</li></ul>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>A drug blocks receptor sites so that acetylcholine cannot bind, causing muscle weakness. The drug is acting as a(n)</p>
+      <ol><li>agonist</li><li>reuptake inhibitor</li><li>antagonist</li><li>stimulant</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>C. Antagonists block a neurotransmitter's effect and discourage firing.</details></div>
+    <div class="pq"><p>A neuron receives a much stronger stimulus than usual. Which result is most likely?</p>
+      <ol><li>Each action potential becomes larger.</li><li>The neuron fires more often, but each action potential is the same size.</li><li>The neuron skips its refractory period.</li><li>The neuron becomes a glial cell.</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>B. All-or-none: intensity is coded by how often the neuron fires, not by the size of each action potential.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t13"> I've got 1.3 wrapped up</label>
+</article>
+
+<article class="topic" id="t14">
+  <h3><span class="code">1.4</span>The Brain</h3>
+  <div class="big">Work from the bottom up: the <b>brain stem</b> keeps you alive, the <b>limbic system</b> handles emotion, memory, and drives, and the <b>cortex</b> does the thinking.</div>
+  <table class="mathy">
+    <tr><th>Structure</th><th>Job</th><th>Exam clue</th></tr>
+    <tr><td>Brain stem / <b>medulla</b></td><td>Breathing, heart rate</td><td>"Damage is life-threatening"</td></tr>
+    <tr><td><b>Reticular activating system</b></td><td>Alertness, arousal; works with the reward center</td><td>Staying awake, attention</td></tr>
+    <tr><td><b>Cerebellum</b></td><td>Coordination, balance, procedural learning</td><td>Stumbling, can't ride a bike well</td></tr>
+    <tr><td><b>Thalamus</b></td><td>Sensory relay station (every sense but smell)</td><td>"Switchboard"</td></tr>
+    <tr><td><b>Hypothalamus</b></td><td>Hunger, thirst, body temperature; controls the pituitary</td><td>The 4 Fs: feeding, fighting, fleeing, mating</td></tr>
+    <tr><td><b>Pituitary gland</b></td><td>"Master gland" of the endocrine system</td><td>Hormone release</td></tr>
+    <tr><td><b>Hippocampus</b></td><td>Forming new explicit memories</td><td>Can't make new memories</td></tr>
+    <tr><td><b>Amygdala</b></td><td>Fear and aggression</td><td>Sees a snake and jumps</td></tr>
+    <tr><td><b>Corpus callosum</b></td><td>Connects the two hemispheres</td><td>Cut in split-brain surgery</td></tr>
+  </table>
+  <div class="cols" style="margin-top:10px">
+    <div><h4>Lobes of the Cortex</h4><dl>
+      <dt>Frontal</dt><dd>Planning, judgment, executive functions (<b>prefrontal cortex</b>); the <b>motor cortex</b> at the back of this lobe controls movement; <b>Broca's area</b> handles speech <i>production</i>.</dd>
+      <dt>Parietal</dt><dd>The <b>somatosensory cortex</b> processes touch; association areas.</dd>
+      <dt>Temporal</dt><dd>Hearing and language; <b>Wernicke's area</b> handles speech <i>comprehension</i>.</dd>
+      <dt>Occipital</dt><dd>Vision, at the back of the head.</dd>
+    </dl></div>
+    <div><h4>Split Brain, Plasticity &amp; Tools</h4><ul>
+      <li><b>Contralateral</b>: the left hemisphere controls and receives the right side of the body and visual field, and vice versa.</li>
+      <li>Language is usually in the <b>left</b> hemisphere. A split-brain patient can <i>say</i> what's flashed to the <b>right</b> visual field (which goes to the left hemisphere) but not the left visual field.</li>
+      <li><b>Plasticity</b>: the brain rewires itself; other areas can take over damaged areas, especially in children.</li>
+      <li><b>EEG</b> records electrical activity (good for sleep stages). <b>fMRI</b> shows which areas are active. <b>Case studies</b> follow people with brain damage. <b>Lesioning</b> means deliberately destroying tissue (in animals).</li></ul></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>After a stroke, Ms. Lee understands what others say but speaks only in slow, effortful fragments. The stroke most likely damaged</p>
+      <ol><li>Wernicke's area</li><li>the occipital lobe</li><li>Broca's area</li><li>the cerebellum</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>C. Broca's area produces speech. Damage to Wernicke's area would hurt comprehension instead.</details></div>
+    <div class="pq"><p>A split-brain patient is flashed the word "STAR" in the left visual field. What is most likely?</p>
+      <ol><li>She can say "star" out loud.</li><li>She cannot say the word but can pick out a star with her left hand.</li><li>She can pick out a star only with her right hand.</li><li>She sees nothing at all.</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>B. The left visual field goes to the right hemisphere, which usually can't speak but controls the left hand.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t14"> I've got 1.4 wrapped up</label>
+</article>
+
+<article class="topic" id="t15">
+  <h3><span class="code">1.5</span>Sleep</h3>
+  <div class="big">Sleep and wakefulness are both states of <b>consciousness</b>. The sleep/wake cycle is a <b>circadian rhythm</b> of about 24 hours, and <b>jet lag</b> and <b>shift work</b> disrupt it.</div>
+  <div class="cols">
+    <div><h4>Stages (measured by EEG)</h4><dl>
+      <dt>NREM 1</dt><dd>Light sleep; <b>hypnagogic sensations</b> such as a falling feeling or a jerk.</dd>
+      <dt>NREM 2</dt><dd>Deeper; you are truly asleep.</dd>
+      <dt>NREM 3</dt><dd>Deepest sleep; slow delta waves; hard to wake.</dd>
+      <dt>REM</dt><dd><b>Paradoxical sleep</b>: the brain looks awake on the EEG, but the body is paralyzed. Most dreaming happens here.</dd>
+      <dt>Across the night</dt><dd>NREM 3 <b>shrinks</b> and REM periods <b>grow longer</b>. Lose REM sleep, and you get <b>REM rebound</b> the next night.</dd>
+    </dl></div>
+    <div><h4>Theories</h4><ul>
+      <li><b>Why we sleep:</b> memory <b>consolidation</b> (organizing the day's memories) and <b>restoration</b> (refilling depleted resources).</li>
+      <li><b>Why we dream:</b> <b>activation-synthesis</b> (the brain making sense of random neural firing) and <b>consolidation</b> (processing memories). Freud's dream theory is out of scope.</li></ul>
+      <h4>Sleep Disorders (only these 5)</h4><ul class="trap">
+      <li><b>Insomnia</b>: trouble falling or staying asleep</li>
+      <li><b>Narcolepsy</b>: sudden sleep attacks during the day</li>
+      <li><b>Sleep apnea</b>: breathing stops repeatedly, so the person keeps waking and is tired all day</li>
+      <li><b>REM sleep behavior disorder</b>: acting out dreams because the body isn't paralyzed</li>
+      <li><b>Somnambulism</b>: sleepwalking, during NREM 3</li></ul></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>A sleep lab records a participant's EEG all night. Compared with the first sleep cycle, the last cycle of the night will most likely contain</p>
+      <ol><li>more NREM Stage 3 and less REM</li><li>no REM at all</li><li>more hypnagogic sensations</li><li>longer REM periods</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>D. REM periods lengthen as the night goes on, while deep NREM 3 shrinks.</details></div>
+    <div class="pq"><p>Kai's partner reports that Kai punches and kicks while dreaming. Kai most likely has</p>
+      <ol><li>REM sleep behavior disorder</li><li>narcolepsy</li><li>insomnia</li><li>sleep apnea</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>A. Normally the body is paralyzed during REM. In this disorder it isn't, so dreams are acted out.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t15"> I've got 1.5 wrapped up</label>
+</article>
+
+<article class="topic" id="t16">
+  <h3><span class="code">1.6</span>Sensation</h3>
+  <div class="big"><b>Sensation</b> means detecting energy and <b>transducing</b> it (converting it) into neural messages. <b>Perception</b> (Unit 2) is the brain interpreting those messages.</div>
+  <div class="cols">
+    <div><h4>Thresholds</h4><dl>
+      <dt>Absolute threshold</dt><dd>The weakest stimulus detected 50% of the time.</dd>
+      <dt>Just-noticeable difference (JND)</dt><dd>The smallest change you can detect 50% of the time.</dd>
+      <dt>Weber's law</dt><dd>The JND is a constant <i>percentage</i>, not a fixed amount. If you can tell 10 from 11, you need 20 vs. 22.</dd>
+      <dt>Sensory adaptation</dt><dd>Sensitivity drops with constant stimulation, like no longer smelling the pine tree.</dd>
+      <dt>Sensory interaction / synesthesia</dt><dd>Senses work together; in synesthesia, one sense triggers another (seeing colors when hearing music).</dd>
+    </dl>
+    <h4>Hearing</h4><ul>
+      <li><b>Pitch</b> = wavelength (frequency); <b>loudness</b> = amplitude.</li>
+      <li>Pitch theories: <b>place</b> (where on the cochlea), <b>frequency</b> (how fast the nerve fires), <b>volley</b> (neurons take turns firing).</li>
+      <li><b>Conduction deafness</b> is mechanical damage (eardrum or bones). <b>Sensorineural deafness</b> is damage to hair cells or the auditory nerve.</li>
+      <li><b>Sound localization</b>: the sound reaches one ear sooner and louder.</li></ul></div>
+    <div><h4>Vision</h4><ul>
+      <li><b>Lens</b> focuses light on the <b>retina</b> (accommodation). Problems cause nearsightedness or farsightedness.</li>
+      <li><b>Rods</b>: periphery, low light, shape and motion, no color.</li>
+      <li><b>Cones</b>: concentrated in the <b>fovea</b>; color and fine detail.</li>
+      <li><b>Blind spot</b>: where the optic nerve leaves the eye; the brain fills in the gap.</li>
+      <li><b>Trichromatic theory</b>: red, green, and blue cones. <b>Opponent-process theory</b>: red/green, blue/yellow, and black/white pairs, which explains <b>afterimages</b>.</li>
+      <li><b>Color vision deficiency</b> (dichromatism or monochromatism) comes from cone or ganglion-cell problems.</li>
+      <li>Occipital damage can cause <b>prosopagnosia</b> (face blindness) or <b>blindsight</b> (responding to things you don't consciously see).</li></ul>
+    <h4>Chemical &amp; Body Senses</h4><ul>
+      <li>Smell is the only sense that skips the <b>thalamus</b>. <b>Pheromones</b> are chemical messages.</li>
+      <li>Tastes: sweet, sour, salty, bitter, umami, oleogustus (fat). <b>Supertasters</b> have many taste receptors. Without smell, taste is muted.</li>
+      <li>Feeling "hot" = warm + cold receptors firing together. <b>Gate control theory</b>: the spinal cord can block pain. <b>Phantom limb</b>: sensation in a missing limb.</li>
+      <li><b>Vestibular</b>: balance (semicircular canals). <b>Kinesthesis</b>: knowing where your body parts are as they move.</li></ul></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>Staring at a green, black, and yellow flag and then looking at a white wall produces a red, white, and blue afterimage. This is best explained by</p>
+      <ol><li>trichromatic theory</li><li>opponent-process theory</li><li>place theory</li><li>Weber's law</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>B. Tired opponent cells (green, yellow, black) rebound to their opposites (red, blue, white).</details></div>
+    <div class="pq"><p>A gymnast can do a back handspring with her eyes closed because of her</p>
+      <ol><li>kinesthetic sense</li><li>sensory adaptation</li><li>absolute threshold</li><li>gustation</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>A. Kinesthesis tracks body position and movement. (The vestibular sense handles balance.)</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t16"> I've got 1.6 wrapped up</label>
+</article>
+
+<!-- ======================= UNIT 2 ======================= -->
+<div class="unit-banner"><h2>Unit 2: Cognition</h2><span>about 30 questions</span></div>
+
+<article class="topic" id="t21">
+  <h3><span class="code">2.1</span>Perception</h3>
+  <div class="big"><b>Bottom-up</b> processing builds from raw sensory data. <b>Top-down</b> processing uses expectations, <b>schemas</b>, and <b>perceptual sets</b>. Context and culture also filter what you perceive.</div>
+  <div class="cols">
+    <div><h4>Organizing &amp; Attention</h4><dl>
+      <dt>Gestalt principles</dt><dd><b>Closure</b> (fill in gaps), <b>figure-ground</b> (object vs. background), <b>proximity</b> (near things group together), <b>similarity</b> (alike things group together).</dd>
+      <dt>Selective attention</dt><dd>The <b>cocktail party effect</b>: you hear your name across a noisy room.</dd>
+      <dt>Inattentional blindness</dt><dd>Missing something visible because attention is elsewhere (the gorilla study).</dd>
+      <dt>Change blindness</dt><dd>Missing a <i>change</i> in the scene, like a different person after a brief interruption.</dd>
+    </dl></div>
+    <div><h4>Depth &amp; Constancy</h4><ul>
+      <li><b>Binocular cues</b> need two eyes: <b>retinal disparity</b> (each eye's image is slightly different) and <b>convergence</b> (the brain merges the two images).</li>
+      <li><b>Monocular cues</b> work with one eye or in a flat picture: <b>relative clarity</b> (hazy = far), <b>relative size</b>, <b>texture gradient</b>, <b>linear perspective</b> (lines meet in the distance), <b>interposition</b> (the blocking object is closer).</li>
+      <li><b>Perceptual constancy</b>: a door is still a rectangle when it's open.</li>
+      <li><b>Apparent movement</b>: still images that seem to move (flip books, light displays).</li></ul></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>In a holiday card, one reindeer partly covers another, so viewers see the covered reindeer as farther away. Which depth cue is this?</p>
+      <ol><li>Retinal disparity</li><li>Texture gradient</li><li>Convergence</li><li>Interposition</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>D. Interposition: the object blocking the other one looks closer. It's monocular, so it works in a flat picture.</details></div>
+    <div class="pq"><p>After reading a lot of mysteries, Jade reads "the butler did it" into every ambiguous scene in a new movie. This best illustrates</p>
+      <ol><li>a perceptual set</li><li>bottom-up processing</li><li>change blindness</li><li>proximity</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>A. Her expectations (top-down) bias what she perceives.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t21"> I've got 2.1 wrapped up</label>
+</article>
+
+<article class="topic" id="t22">
+  <h3><span class="code">2.2</span>Thinking, Problem-Solving, Judgments, and Decision-Making</h3>
+  <div class="big"><b>Concepts</b> are mental categories. A <b>prototype</b> is the best example (for "bird," a robin, not a penguin). <b>Schemas</b> are frameworks that change through <b>assimilation</b> (fit new information in without changing the schema) or <b>accommodation</b> (change the schema).</div>
+  <div class="cols">
+    <div><h4>Solving Problems</h4><dl>
+      <dt>Algorithm</dt><dd>Try every possible solution, step by step. Slow but guaranteed.</dd>
+      <dt>Heuristic</dt><dd>A mental shortcut. Fast but can be wrong.</dd>
+      <dt>Representativeness heuristic</dt><dd>Judging by how well something fits a stereotype or prototype.</dd>
+      <dt>Availability heuristic</dt><dd>Judging by what comes to mind easily or vividly (fear of plane crashes after seeing one on the news).</dd>
+      <dt>Executive functions</dt><dd>Planning, organizing, and carrying out goals (prefrontal cortex).</dd>
+      <dt>Creativity</dt><dd><b>Divergent thinking</b> generates many possibilities; <b>convergent thinking</b> narrows to one answer. <b>Functional fixedness</b> blocks creativity.</dd>
+    </dl></div>
+    <div><h4>Decision Traps</h4><ul class="trap">
+      <li><b>Mental set:</b> reusing what worked before, even when a better way exists.</li>
+      <li><b>Functional fixedness:</b> seeing an object only for its usual use.</li>
+      <li><b>Priming:</b> an earlier stimulus shapes a later response without your awareness.</li>
+      <li><b>Framing:</b> the wording changes the choice ("90% survive" vs. "10% die").</li>
+      <li><b>Gambler's fallacy:</b> "I've lost five times, so I'm due." Independent events don't remember.</li>
+      <li><b>Sunk-cost fallacy:</b> sticking with something because of what you already spent.</li></ul>
+    <div class="quick"><b>Quick test:</b> Same facts, different wording? That's <b>framing</b>. An earlier, unrelated exposure? That's <b>priming</b>.</div></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>Toddler Mia calls every round orange object a "ball." When she learns that an orange is food, she makes a new category for fruit. This is</p>
+      <ol><li>assimilation</li><li>accommodation</li><li>a mental set</li><li>an algorithm</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>B. She changes her schema to fit the new information.</details></div>
+    <div class="pq"><p>Drew keeps watching a boring movie because he paid $18 for the ticket. This illustrates</p>
+      <ol><li>the gambler's fallacy</li><li>the availability heuristic</li><li>the sunk-cost fallacy</li><li>functional fixedness</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>C. The $18 is already gone either way, but it still drives his decision.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t22"> I've got 2.2 wrapped up</label>
+</article>
+
+<article class="topic" id="t23">
+  <h3><span class="code">2.3</span>Introduction to Memory</h3>
+  <div class="big">Memories differ by how they're processed, stored, and retrieved. At the cellular level, <b>long-term potentiation</b> (LTP) strengthens a synapse each time it's used.</div>
+  <div class="cols">
+    <div><h4>Types of Memory</h4><dl>
+      <dt>Explicit (declarative)</dt><dd>Easy to put into words. <b>Episodic</b>: personal events ("my 8th birthday"). <b>Semantic</b>: facts ("Paris is in France").</dd>
+      <dt>Implicit</dt><dd>Hard to put into words. <b>Procedural</b>: skills (riding a bike, tying a knot).</dd>
+      <dt>Prospective</dt><dd>Remembering to do something in the future (take medicine at 8 p.m.).</dd>
+    </dl></div>
+    <div><h4>Models</h4><ul>
+      <li><b>Multi-store model</b>: sensory memory (<b>iconic</b> for sights, <b>echoic</b> for sounds) &rarr; short-term &rarr; long-term. Distinguishes <b>automatic</b> processing from <b>effortful</b> processing.</li>
+      <li><b>Working memory model</b>: the <b>central executive</b> directs attention, the <b>phonological loop</b> holds sounds and words, and the <b>visuospatial sketchpad</b> holds images and locations.</li>
+      <li><b>Levels of processing</b>, from shallow to deep: <b>structural</b> (how it looks) &rarr; <b>phonemic</b> (how it sounds) &rarr; <b>semantic</b> (what it means). Deeper processing means better memory.</li></ul></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>Holding a phone number in mind while repeating "la-la-la" out loud is hard because both tasks compete for the</p>
+      <ol><li>visuospatial sketchpad</li><li>iconic memory</li><li>hippocampus</li><li>phonological loop</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>D. Both are verbal and sound-based, so they overload the phonological loop.</details></div>
+    <div class="pq"><p>Knowing that a sonnet has 14 lines is an example of</p>
+      <ol><li>semantic memory</li><li>episodic memory</li><li>procedural memory</li><li>prospective memory</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>A. It's a general fact, not a personal event.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t23"> I've got 2.3 wrapped up</label>
+</article>
+
+<article class="topic" id="t24">
+  <h3><span class="code">2.4</span>Encoding Memories</h3>
+  <div class="big"><b>Encoding</b> gets information into memory, and <i>how</i> you encode it decides how well you can retrieve it later.</div>
+  <div class="cols">
+    <div><h4>Strategies</h4><dl>
+      <dt>Mnemonic devices</dt><dd>Memory aids such as acronyms or the <b>method of loci</b> (picturing items in places along a familiar route).</dd>
+      <dt>Chunking</dt><dd>Grouping items into meaningful units (310-555-2017).</dd>
+      <dt>Categories &amp; hierarchies</dt><dd>Organizing information from general to specific.</dd>
+      <dt>Spacing effect</dt><dd><b>Distributed practice</b> (spread out over days) beats <b>massed practice</b> (cramming).</dd>
+    </dl></div>
+    <div><h4>Serial Position Effect</h4><ul>
+      <li><b>Primacy</b>: first items are remembered well because they were rehearsed into LTM.</li>
+      <li><b>Recency</b>: last items are remembered well because they're still in short-term memory.</li>
+      <li>The <b>middle</b> is forgotten most.</li>
+      <li>Add a delay or distraction before recall and the <b>recency effect disappears</b>, but primacy stays.</li></ul></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>Group A studies vocabulary for one 2-hour session; Group B studies four 30-minute sessions over a week. A month later Group B remembers more. This shows</p>
+      <ol><li>the serial position effect</li><li>the spacing effect</li><li>chunking</li><li>the method of loci</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>B. Distributed practice beats massed practice.</details></div>
+    <div class="pq"><p>Participants recall a 20-word list after a 30-second distraction task. Which words will they most likely remember best?</p>
+      <ol><li>The last few words</li><li>The middle words</li><li>The first few words</li><li>All words equally</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>C. The delay wipes out recency (short-term memory), but primacy (long-term memory) survives.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t24"> I've got 2.4 wrapped up</label>
+</article>
+
+<article class="topic" id="t25">
+  <h3><span class="code">2.5</span>Storing Memories</h3>
+  <div class="big">Sensory, short-term, working, and long-term memory differ in <b>duration</b>, <b>capacity</b>, and <b>content</b>.</div>
+  <table class="mathy">
+    <tr><th>Store</th><th>Duration</th><th>Capacity</th></tr>
+    <tr><td>Sensory (iconic / echoic)</td><td>Under a second (iconic) to a few seconds (echoic)</td><td>Large, nearly everything</td></tr>
+    <tr><td>Short-term / working</td><td>About 20-30 seconds without rehearsal</td><td>Small (about 7 &plusmn; 2 items)</td></tr>
+    <tr><td>Long-term</td><td>Potentially permanent</td><td>Essentially unlimited</td></tr>
+  </table>
+  <div class="cols" style="margin-top:10px">
+    <div><h4>Key Terms</h4><dl>
+      <dt>Maintenance rehearsal</dt><dd>Repeating information over and over to keep it in mind.</dd>
+      <dt>Elaborative rehearsal</dt><dd>Linking it to meaning; better for long-term memory.</dd>
+      <dt>Highly superior autobiographical memory</dt><dd>Rare people who remember almost every day of their lives, suggesting biological factors in storage.</dd>
+    </dl></div>
+    <div><h4>When Storage Fails</h4><ul class="trap">
+      <li><b>Retrograde amnesia:</b> lose memories from <i>before</i> an injury (look back).</li>
+      <li><b>Anterograde amnesia:</b> can't form <i>new</i> memories after it (hippocampus damage).</li>
+      <li><b>Alzheimer's disease:</b> progressive memory loss (low acetylcholine).</li>
+      <li><b>Infantile amnesia:</b> few memories from before about age 3.</li></ul></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>After surgery that damaged his hippocampus, Mr. Cole remembers his childhood clearly but cannot remember nurses he met an hour ago. He has</p>
+      <ol><li>retrograde amnesia</li><li>infantile amnesia</li><li>anterograde amnesia</li><li>source amnesia</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>C. Old memories are intact, but he can't form new ones.</details></div>
+    <div class="pq"><p>To learn the word "neuron," Tia thinks about how a neuron is like a string of holiday lights passing a signal along. She is using</p>
+      <ol><li>elaborative rehearsal</li><li>maintenance rehearsal</li><li>iconic memory</li><li>massed practice</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>A. Connecting new information to meaning makes it last longer.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t25"> I've got 2.5 wrapped up</label>
+</article>
+
+<article class="topic" id="t26">
+  <h3><span class="code">2.6</span>Retrieving Memories</h3>
+  <div class="big"><b>Recall</b> means retrieving without cues (fill-in-the-blank). <b>Recognition</b> means picking the right answer from cues (multiple choice), which is why it's easier.</div>
+  <div class="cols">
+    <div><h4>Match the Conditions</h4><dl>
+      <dt>Context-dependent memory</dt><dd>Same <b>place</b>: you recall better in the room where you learned it.</dd>
+      <dt>Mood-congruent memory</dt><dd>Same <b>mood</b>: when you're sad, sad memories come back more easily.</dd>
+      <dt>State-dependent memory</dt><dd>Same <b>physical state</b> (for example, caffeinated or sleepy) at learning and at recall.</dd>
+    </dl></div>
+    <div><h4>Retrieval Practice</h4><ul>
+      <li><b>Testing effect</b>: practicing retrieval (quizzing yourself) beats rereading.</li>
+      <li><b>Metacognition</b>: thinking about your own thinking, such as knowing which study strategies work for you.</li></ul>
+    <div class="quick"><b>Use it tonight:</b> close this guide and try to recall each topic's key terms, then check. That's the testing effect at work.</div></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>Divers who learned a word list underwater recalled it better underwater than on land. This demonstrates</p>
+      <ol><li>mood-congruent memory</li><li>the testing effect</li><li>recognition</li><li>context-dependent memory</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>D. The learning environment and the recall environment matched.</details></div>
+    <div class="pq"><p>Students who took three practice quizzes remembered more a week later than students who reread the chapter three times. This supports</p>
+      <ol><li>the testing effect</li><li>maintenance rehearsal</li><li>the serial position effect</li><li>state-dependent memory</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>A. Retrieval practice strengthens memory more than rereading.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t26"> I've got 2.6 wrapped up</label>
+</article>
+
+<article class="topic" id="t27">
+  <h3><span class="code">2.7</span>Forgetting and Other Memory Challenges</h3>
+  <div class="big">The <b>forgetting curve</b> (Ebbinghaus) shows forgetting is <b>fast at first, then levels off</b>. Memories are also <b>reconstructed</b>, not replayed like a video.</div>
+  <div class="cols">
+    <div><h4>Why We Forget</h4><dl>
+      <dt>Encoding failure</dt><dd>It never got in (what does the back of a penny look like?).</dd>
+      <dt>Proactive interference</dt><dd><b>Old</b> information blocks <b>new</b> information (you keep writing your old locker combination). The interference moves forward in time.</dd>
+      <dt>Retroactive interference</dt><dd><b>New</b> information blocks <b>old</b> information (after learning Spanish, your French slips). The interference reaches back in time.</dd>
+      <dt>Tip-of-the-tongue</dt><dd>The memory is stored, but retrieval falls short.</dd>
+      <dt>Repression</dt><dd>The psychodynamic idea that the mind pushes painful memories out of awareness to protect the ego.</dd>
+    </dl></div>
+    <div><h4>Memory Errors</h4><ul class="trap">
+      <li><b>Misinformation effect:</b> misleading information after the event changes the memory ("smashed" vs. "hit," in Loftus's study).</li>
+      <li><b>Source amnesia:</b> you remember the information but not where you got it.</li>
+      <li><b>Imagination inflation:</b> imagining an event makes you more confident it really happened.</li>
+      <li><b>Constructive memory:</b> each recall rebuilds the memory, filling gaps with schemas.</li></ul>
+    <div class="quick"><b>P</b>roactive = <b>P</b>ast gets in the way. <b>R</b>etroactive = <b>R</b>ecent gets in the way.</div></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>After switching to a new phone, Leo keeps typing his old passcode. This is</p>
+      <ol><li>retroactive interference</li><li>proactive interference</li><li>source amnesia</li><li>encoding failure</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>B. The old passcode interferes with the new one.</details></div>
+    <div class="pq"><p>Ava is sure she read a fact in her textbook, but she actually heard it in a video. This is</p>
+      <ol><li>repression</li><li>the tip-of-the-tongue phenomenon</li><li>source amnesia</li><li>the forgetting curve</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>C. She has the information but misremembers its source.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t27"> I've got 2.7 wrapped up</label>
+</article>
+
+<article class="topic" id="t28">
+  <h3><span class="code">2.8</span>Intelligence and Achievement</h3>
+  <div class="big">Psychologists still debate whether intelligence is one <b>general ability (<i>g</i>)</b> or <b>multiple abilities</b>. Early IQ = mental age &divide; chronological age &times; 100. Modern IQ tests compare you with others your age (mean 100, SD 15).</div>
+  <div class="cols">
+    <div><h4>Good Test Checklist</h4><dl>
+      <dt>Standardized</dt><dd>Given and scored the same way for everyone.</dd>
+      <dt>Reliable</dt><dd>Gives consistent results. <b>Test-retest</b>: similar scores when the same people take it twice. <b>Split-half</b>: the two halves agree.</dd>
+      <dt>Valid</dt><dd>Measures what it claims to. <b>Construct validity</b>: it measures the actual trait. <b>Predictive validity</b>: it predicts future performance, like GPA.</dd>
+      <dt>Achievement vs. aptitude</dt><dd><b>Achievement</b> tests measure what you know now (a unit test). <b>Aptitude</b> tests predict future learning (the SAT).</dd>
+    </dl></div>
+    <div><h4>Bias &amp; Society</h4><ul class="trap">
+      <li><b>Stereotype threat:</b> worrying about confirming a negative stereotype about your group lowers performance. <b>Stereotype lift:</b> a boost from a positive stereotype or from comparing yourself to a stereotyped group.</li>
+      <li><b>Flynn effect:</b> IQ scores have risen over generations (better nutrition, health care, education), so tests must be <b>renormed</b>.</li>
+      <li>IQ scores vary more <b>within</b> groups than <b>between</b> groups. Poverty and unequal education lower scores.</li>
+      <li>IQ tests have been misused to limit access to jobs, military ranks, schools, and immigration.</li>
+      <li><b>Growth mindset</b> (ability can grow) vs. <b>fixed mindset</b> (ability is set at birth) affects achievement.</li></ul></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>A bathroom scale shows your weight as 5 pounds too high every single time. The scale is</p>
+      <ol><li>valid but not reliable</li><li>neither reliable nor valid</li><li>standardized but not reliable</li><li>reliable but not valid</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>D. It's consistent (reliable) but consistently wrong (not valid).</details></div>
+    <div class="pq"><p>On an IQ test (mean 100, SD 15), a score of 115 is higher than about what percent of scores?</p>
+      <ol><li>50%</li><li>84%</li><li>98%</li><li>68%</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>B. 115 is one SD above the mean: 50% + 34% = 84%.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="t28"> I've got 2.8 wrapped up</label>
+</article>
+
+<article class="topic" id="tRM">
+  <h3><span class="code">&#9733;</span>Research Methods &amp; Stats You Need</h3>
+  <div class="big">Every AP Psych exam includes studies. For each study, find the <b>design</b>, the <b>variables</b>, the <b>sample</b>, the <b>ethics</b>, and what the <b>data</b> actually show.</div>
+  <table class="mathy">
+    <tr><th>Design</th><th>What it is</th><th>Can it show cause?</th></tr>
+    <tr><td><b>Experiment</b></td><td>The researcher manipulates an <b>IV</b>, measures a <b>DV</b>, and uses <b>random assignment</b></td><td><b>Yes</b>, the only design that can</td></tr>
+    <tr><td><b>Correlational</b></td><td>Measures how two variables move together (r from &minus;1 to +1)</td><td>No. Correlation &ne; causation</td></tr>
+    <tr><td><b>Case study</b></td><td>An in-depth study of one person or group (often brain damage)</td><td>No, and it's hard to generalize</td></tr>
+    <tr><td><b>Naturalistic observation</b></td><td>Watching behavior in the real setting without interfering</td><td>No</td></tr>
+    <tr><td><b>Survey</b></td><td>Self-report questions; watch for wording effects and social desirability</td><td>No</td></tr>
+  </table>
+  <div class="cols" style="margin-top:10px">
+    <div><h4>Experiment Vocabulary</h4><dl>
+      <dt>Independent variable (IV)</dt><dd>What the researcher <b>changes</b> (which cocoa they drink).</dd>
+      <dt>Dependent variable (DV)</dt><dd>What gets <b>measured</b> (reaction time).</dd>
+      <dt>Operational definition</dt><dd>Exactly how a variable is measured ("number of words recalled in 2 minutes").</dd>
+      <dt>Random assignment vs. random sampling</dt><dd><b>Assignment</b> puts participants into groups by chance, which allows cause-and-effect conclusions. <b>Sampling</b> picks participants from the population by chance, which allows <b>generalizing</b>.</dd>
+      <dt>Placebo &amp; double-blind</dt><dd>A fake treatment controls for expectations. Double-blind means neither participants nor researchers know who got what.</dd>
+      <dt>Confounding variable</dt><dd>Something other than the IV that could explain the results.</dd>
+    </dl></div>
+    <div><h4>Stats &amp; Ethics</h4><ul>
+      <li><b>Mean</b> = average; <b>median</b> = middle score (sort first); <b>mode</b> = most frequent.</li>
+      <li>Low outliers pull the mean <b>below</b> the median (<b>negative skew</b>); high outliers pull it <b>above</b> (<b>positive skew</b>).</li>
+      <li><b>Normal curve</b>: 68% of scores fall within 1 SD of the mean, 95% within 2, and 99.7% within 3.</li>
+      <li><b>Percentile rank</b>: the percent of scores at or below yours.</li>
+      <li><b>Ethics</b>: informed consent (or assent for minors), protection from harm, <b>confidentiality</b>, freedom to withdraw, <b>debriefing</b> after any deception, and IRB approval.</li></ul></div>
+  </div>
+  <div class="practice"><h4>Practice</h4>
+    <div class="pq"><p>Scores on a quiz were 4, 6, 9, 9, 10. Which statement is accurate?</p>
+      <ol><li>The mean (7.6) is lower than the median (9).</li><li>The median is 6.</li><li>The mode is 10.</li><li>The mean is higher than the mode.</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>A. Mean = 38 &divide; 5 = 7.6; median = 9; mode = 9. The low scores pull the mean down.</details></div>
+    <div class="pq"><p>A researcher finds that students who sleep more have higher GPAs. Which conclusion is justified?</p>
+      <ol><li>More sleep causes higher grades.</li><li>Higher grades cause students to sleep more.</li><li>Sleep and GPA are positively correlated.</li><li>Sleep has no effect on GPA.</li></ol>
+      <details><summary>&#127873; Unwrap the answer</summary>C. Without an experiment, all you can say is that the two variables move together.</details></div>
+  </div>
+  <label class="mine"><input type="checkbox" data-topic="tRM"> I've got research &amp; stats wrapped up</label>
+</article>
+
+</main>
+
+<main id="quizView" hidden>
+  <a class="backbtn" href="#calendar">&larr; Back to the Study Guide</a>
+  <h2 class="qtitle" id="qtitle">&#127876; Practice Test 1</h2>
+  <div class="testtabs" id="testtabs"><a href="#practice">Practice Test 1</a><a href="#practice2">Practice Test 2</a><a href="#practice3">Practice Test 3</a></div>
+  <div class="howto"><b>How it works</b>
+    <ul id="howto"></ul>
+  </div>
+  <div class="counter" aria-live="polite"><span>&#127876; Answered: <b id="answered">0</b> of 30</span><span id="scoreMini"></span></div>
+  <form id="quiz" onsubmit="return false"></form>
+  <div class="actions">
+    <button class="btn" id="checkBtn" type="button">&#127873; Check My Answers</button>
+    <div class="warn" id="warn"></div>
+  </div>
+  <div id="results" aria-live="polite"></div>
+  <p style="text-align:center"><a class="backbtn" href="#calendar">&larr; Back to the Study Guide</a></p>
+</main>
+
+
+<footer>
+  <div class="tree">&#127876;</div>
+  You've got this. Get a full night's sleep (your hippocampus will thank you), read carefully, and good luck on the Semester Final!<br>
+  <span style="color:var(--gold2)">Merry Christmas from AP Psychology</span>
+</footer>
+
+<script>
+// falling snow
+(function(){
+  var s=document.getElementById('snow'); if(!s) return;
+  for(var i=0;i<34;i++){var f=document.createElement('i');f.textContent=i%3?'❄':'•';
+    f.style.left=(Math.random()*100)+'%';f.style.fontSize=(8+Math.random()*16)+'px';
+    f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*14)+'s';s.appendChild(f);}
+})();
+// progress tracker (saved in this browser)
+(function(){
+  var KEY='appsych-final-studyguide', saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+  var boxes=document.querySelectorAll('input[data-topic]');
+  function update(){
+    var n=0; boxes.forEach(function(b){
+      var door=document.querySelector('.door[href="#'+b.dataset.topic+'"]');
+      if(door) door.classList.toggle('is-done',b.checked); if(b.checked) n++;});
+    document.getElementById('progtext').textContent=n+' of '+boxes.length+' topics checked off'+(n===boxes.length?' — all wrapped! 🎄':'');
+    document.getElementById('progbar').style.width=(100*n/boxes.length)+'%';
+  }
+  boxes.forEach(function(b){ b.checked=!!saved[b.dataset.topic];
+    b.addEventListener('change',function(){saved[b.dataset.topic]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}update();});});
+  update();
+})();
+
+var TOPIC_NAMES={'1.1':'Heredity & Environment','1.2':'Nervous System','1.3':'Neurons & Neural Firing','1.4':'The Brain','1.5':'Sleep','1.6':'Sensation','2.1':'Perception','2.2':'Thinking & Decisions','2.3':'Intro to Memory','2.4':'Encoding','2.5':'Storing','2.6':'Retrieving','2.7':'Forgetting','2.8':'Intelligence & Achievement','RM':'Research Methods & Stats'};
+function tbl(cap,h,rows){return '<table><caption>'+cap+'</caption><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</table>';}
+
+// a = index of the correct choice (0=A ... 3=D)
+var SETS=[
+{title:'Cocoa and Reaction Time',stim:'<p>Dr. Holly randomly assigned 40 college students to drink a cup of either caffeinated or decaffeinated hot cocoa. Neither the participants nor the research assistants who timed them knew which cocoa each person drank. Thirty minutes later, each participant pressed a button as quickly as possible every time a light flashed on a screen.</p>'+tbl('Results',['Group','Mean reaction time (milliseconds)'],[['Caffeinated cocoa','245'],['Decaffeinated cocoa','290']]),
+ qs:[
+ {t:'RM',q:'Which of the following is the independent variable in Dr. Holly’s study?',c:['Reaction time to the flashing light','Whether the cocoa contained caffeine','The flashing light on the screen','The 30-minute waiting period'],a:1,e:'The IV is what the researcher changes between groups: caffeinated vs. decaffeinated cocoa. Reaction time is the dependent variable.'},
+ {t:'RM',q:'Why did Dr. Holly keep both the participants and the research assistants from knowing which cocoa each participant drank?',c:['To turn the study into a correlational study','To make sure the sample was randomly selected','To reduce placebo effects and experimenter bias','To satisfy the requirement of informed consent'],a:2,e:'This is a double-blind procedure. It keeps participants’ expectations and researchers’ expectations from influencing the results.'},
+ {t:'1.3',q:'The results are most consistent with which description of caffeine?',c:['A stimulant, which typically increases neural activity','A depressant, which typically decreases neural activity','An opioid, which typically relieves pain','A hallucinogen, which typically distorts perception'],a:0,e:'The caffeinated group reacted faster (245 vs. 290 ms), consistent with stimulants increasing neural activity.'}
+ ]},
+{title:'Winter Break Sleep Log',stim:'<p>Five students recorded how many hours they slept on the first night of winter break.</p>'+tbl('Hours Slept',['Student','Hours'],[['Ana','5'],['Ben','9'],['Cal','7'],['Dee','10'],['Eli','9']]),
+ qs:[
+ {t:'RM',q:'Which statement accurately describes the data?',c:['The mean is 9 hours.','The median is 7 hours.','The mean is lower than the median.','The mode is 7 hours.'],a:2,e:'Sorted: 5, 7, 9, 9, 10. Mean = 40 ÷ 5 = 8; median = 9; mode = 9. Ana’s low score pulls the mean below the median.'},
+ {t:'1.5',q:'Dee stayed up until 4 a.m. every night over break and now struggles to wake up for school in January. Her difficulty is best explained by',c:['a disruption of her circadian rhythm','narcolepsy','REM rebound','activation-synthesis theory'],a:0,e:'Her roughly 24-hour sleep/wake cycle shifted later over break, much like jet lag.'},
+ {t:'1.5',q:'In a sleep lab, Ben is awakened every time his eyes begin darting under his eyelids. The next night, he spends much more time than usual in that stage. This is',c:['somnambulism','a hypnagogic sensation','insomnia','REM rebound'],a:3,e:'Darting eyes signal REM sleep. When deprived of REM, people make up for it the next night: REM rebound.'},
+ {t:'1.5',q:'Eli’s roommate notices that Eli stops breathing briefly many times each night, and Eli feels exhausted every day. Eli most likely has',c:['narcolepsy','sleep apnea','REM sleep behavior disorder','somnambulism'],a:1,e:'In sleep apnea, breathing stops repeatedly, causing brief awakenings and daytime fatigue.'}
+ ]},
+{title:'The Ice Rink Accident',stim:'<p>Mr. Ruiz slipped while ice skating and hit the left side of his head. Afterward, he understands everything his family says but struggles to speak in more than short, halting phrases. He also stumbles when he walks and has trouble keeping his balance. A neuropsychologist studies Mr. Ruiz’s symptoms in depth over the following year.</p>',
+ qs:[
+ {t:'1.2',q:'The instant Mr. Ruiz felt his skates slip, his heart raced and his pupils dilated. Which part of the nervous system produced these responses?',c:['Parasympathetic nervous system','Somatic nervous system','Sympathetic nervous system','Central nervous system'],a:2,e:'The sympathetic division of the autonomic nervous system triggers fight-or-flight arousal.'},
+ {t:'1.4',q:'Mr. Ruiz’s speech problem most likely indicates damage to',c:['Wernicke’s area','Broca’s area','the occipital lobe','the hypothalamus'],a:1,e:'He understands speech but can’t produce it fluently, which points to Broca’s area in the left frontal lobe.'},
+ {t:'1.4',q:'Mr. Ruiz’s stumbling and poor balance most likely result from damage to the',c:['hippocampus','amygdala','thalamus','cerebellum'],a:3,e:'The cerebellum coordinates movement and balance.'},
+ {t:'RM',q:'The neuropsychologist’s research on Mr. Ruiz is best described as a(n)',c:['experiment','case study','correlational study','naturalistic observation'],a:1,e:'An in-depth study of one person is a case study. It gives rich detail but is hard to generalize.'}
+ ]},
+{title:'Twins and Thrill-Seeking',stim:'<p>Researchers measured thrill-seeking (enjoying risky, exciting activities) in pairs of relatives and calculated the correlation between the scores of each type of pair.</p>'+tbl('Correlation Between Pairs’ Thrill-Seeking Scores',['Type of pair','Correlation (r)'],[['Identical twins raised apart','+.62'],['Fraternal twins raised together','+.30'],['Adopted siblings raised together','+.08']]),
+ qs:[
+ {t:'1.1',q:'Which conclusion is best supported by the data?',c:['Thrill-seeking is determined entirely by environment.','Adopted siblings are more alike than twins.','Growing up in the same home makes people nearly identical.','Heredity contributes to thrill-seeking, because identical twins raised apart are more alike than fraternal twins raised together.'],a:3,e:'Shared genes predict similarity better than a shared home. Identical twins raised apart (+.62) beat fraternal twins raised together (+.30), and adopted siblings barely correlate (+.08).'},
+ {t:'RM',q:'The correlation of +.62 for identical twins raised apart indicates',c:['a moderately strong positive relationship between the twins’ scores','that genes cause 62 percent of thrill-seeking','that 62 percent of the twins enjoy risky activities','a negative relationship between the twins’ scores'],a:0,e:'A positive correlation means the scores move in the same direction; .62 is moderately strong. Correlations do not show cause or percentages of people.'},
+ {t:'1.1',q:'An evolutionary psychologist would most likely explain thrill-seeking as a trait that',c:['children learn by watching their parents','should be bred out of the population','may have helped ancestors find new resources and mates, increasing survival and reproduction','has no connection to survival'],a:2,e:'The evolutionary perspective explains traits through natural selection: they persisted because they once aided survival and reproductive success. (Choice B describes eugenics.)'}
+ ]},
+{title:'The Candy Cane Taste Lab',stim:'<p>In a sensation lab, participants taste cups of water flavored with different numbers of drops of peppermint extract and report whether they notice a difference.</p>',
+ qs:[
+ {t:'1.6',q:'Tomas can just barely tell the difference between 10 drops and 11 drops. According to Weber’s law, how many drops would a second cup need for him to just notice that it differs from a 20-drop cup?',c:['21 drops','22 drops','30 drops','40 drops'],a:1,e:'Weber’s law: the JND is a constant proportion (here 10%). 10% of 20 is 2, so 22 drops.'},
+ {t:'1.6',q:'When participants hold their noses, the peppermint taste becomes much weaker. This is best explained by',c:['sensory adaptation','gate control theory','the absolute threshold','the interaction of smell and taste'],a:3,e:'The chemical senses interact; without smell, taste is muted or not experienced.'},
+ {t:'1.6',q:'One participant rates a bitter peppermint mix as extremely intense, far stronger than others rate it. She most likely has many taste receptors and is a',c:['nontaster','person with synesthesia','person with an oleogustus deficiency','supertaster'],a:3,e:'Supertasters have more taste receptors and experience tastes, especially bitter, more intensely.'}
+ ]},
+{title:'The Ornament Word List',stim:'<p>Researchers read a list of 15 holiday words to three randomly assigned groups. Group 1 judged whether each word was printed in capital letters. Group 2 judged whether each word rhymed with “tree.” Group 3 judged whether each item would be found at a holiday party. Later, all participants wrote down as many words as they could remember.</p>',
+ qs:[
+ {t:'2.3',q:'According to the levels of processing model, which group will most likely recall the most words?',c:['Group 1, because structural processing is deepest','Group 2, because phonemic processing is deepest','Group 3, because semantic processing is deepest','All groups will recall the same number of words'],a:2,e:'From shallow to deep: structural (appearance), phonemic (sound), semantic (meaning). Processing for meaning leads to the best recall.'},
+ {t:'2.4',q:'When participants recalled the list immediately, they remembered the first and last words best. This pattern is called',c:['the spacing effect','chunking','the method of loci','the serial position effect'],a:3,e:'Primacy (first items) plus recency (last items) make up the serial position effect.'},
+ {t:'2.6',q:'Participants who were tested in the same room where they heard the list recalled more words than those tested in a different room. This demonstrates',c:['mood-congruent memory','state-dependent memory','recognition','context-dependent memory'],a:3,e:'Matching the learning place and the recall place cues retrieval: context-dependent memory.'},
+ {t:'2.5',q:'One participant kept a word in mind by silently repeating it to himself over and over until he could write it down. He was using',c:['maintenance rehearsal','elaborative rehearsal','iconic memory','long-term potentiation'],a:0,e:'Simple repetition to hold information in short-term memory is maintenance rehearsal.'}
+ ]},
+{title:'Eyewitness at the Mall',stim:'<p>Participants watched a short video of a shoplifter at a holiday mall. Half then read a news summary that falsely said the shoplifter wore a red hat; the other half read an accurate summary. One week later, all participants described the shoplifter. Participants were not told about the false summary until the study ended.</p>',
+ qs:[
+ {t:'2.7',q:'Many participants who read the false summary reported that the shoplifter wore a red hat. This best demonstrates',c:['repression','the misinformation effect','proactive interference','the tip-of-the-tongue phenomenon'],a:1,e:'Misleading information received after an event changed participants’ memory of the event.'},
+ {t:'2.7',q:'Some participants insisted they saw the red hat in the video, even though they had only read about it. This error is called',c:['source amnesia','encoding failure','infantile amnesia','retroactive interference'],a:0,e:'They remember the information but attribute it to the wrong source.'},
+ {t:'RM',q:'Because participants were misled during the study, which ethical procedure is most important at the end?',c:['Random assignment','Confidentiality','Debriefing','Operational definitions'],a:2,e:'When deception is used, researchers must debrief participants, explaining the true purpose of the study and any deception, after it ends.'}
+ ]},
+{title:'Planning the Toy Drive',stim:'<p>The student council is organizing a holiday toy drive and making decisions about travel, advertising, and volunteers.</p>',
+ qs:[
+ {t:'2.2',q:'After seeing several news stories about a plane crash, a council member insists on driving 10 hours to pick up donations rather than flying, even though driving is statistically more dangerous. This is best explained by',c:['the availability heuristic','the representativeness heuristic','framing','mental set'],a:0,e:'The vivid, easily remembered crash stories make flying seem riskier than it is.'},
+ {t:'2.2',q:'A flyer saying “90% of every dollar goes to toys” raised more money than one saying “10% of every dollar goes to costs.” This illustrates',c:['priming','the sunk-cost fallacy','framing','the gambler’s fallacy'],a:2,e:'The same information worded differently changed people’s decisions.'},
+ {t:'2.1',q:'While a volunteer bent down to pick up a box, the student she was talking to was replaced by a different student. She kept talking and never noticed. This is an example of',c:['change blindness','the cocktail party effect','figure-ground','convergence'],a:0,e:'Failing to notice a change in the environment because of inattention is change blindness.'}
+ ]},
+{title:'The Reindeer Reasoning Test',stim:'<p>A company developed a new reasoning test. It gave the test to the same 200 students twice, two weeks apart, and the students’ scores were nearly identical both times. The company also found that the scores strongly predicted the students’ grades at the end of the year.</p>',
+ qs:[
+ {t:'2.8',q:'The nearly identical scores two weeks apart are evidence that the test has',c:['predictive validity','construct validity','test-retest reliability','standardization'],a:2,e:'Consistent scores across two testings of the same people = test-retest reliability.'},
+ {t:'2.8',q:'The finding that scores predicted end-of-year grades is evidence of',c:['split-half reliability','predictive validity','stereotype lift','the Flynn effect'],a:1,e:'A test that forecasts future performance has predictive validity.'},
+ {t:'2.8',q:'When some female students were told beforehand that the test “shows gender differences,” they scored lower than female students who were not told this. This result best demonstrates',c:['a growth mindset','the Flynn effect','an achievement test','stereotype threat'],a:3,e:'Fear of confirming a negative stereotype about one’s group can lower performance.'}
+ ]}
+];
+
+var SETS2=[{"title": "Unit 1: Biological Bases of Behavior", "stim": "", "qs": [{"t": "1.1", "q": "An evolutionary psychologist would explain that humans desire social interaction, social acceptance, and social affiliation due to a need for which of the following?", "c": ["achievement", "behavioral change", "survival", "self-actualization"], "a": 2, "e": "Evolutionary psychology explains behavior by how it helped our ancestors survive and reproduce. Belonging to a group meant protection, food sharing, and mates."}, {"t": "1.1", "q": "Researchers who compare how often a disorder appears among the parents, siblings, and cousins of people who have the disorder are conducting", "c": ["an adoption study", "an experiment", "a naturalistic observation", "a family study"], "a": 3, "e": "Family studies compare relatives who share different amounts of genes. If the disorder is more common in closer relatives, genes may play a role."}, {"t": "1.2", "q": "The autonomic nervous system most directly involves", "c": ["driving a car", "sensing painful stimuli", "digesting food", "experiencing pain"], "a": 2, "e": "The autonomic nervous system runs automatic body functions like digestion, heart rate, and breathing. Driving a car is voluntary (somatic)."}, {"t": "1.2", "q": "After a near-miss on the highway, Dana realizes she is safe, but her heart keeps pounding for several minutes. This lingering arousal is most likely due to the release of which of the following hormones?", "c": ["melatonin", "leptin", "adrenaline", "oxytocin"], "a": 2, "e": "Adrenaline (epinephrine) is released by the adrenal glands during fight-or-flight. Hormones travel through the blood, so their effects last longer than neural signals."}, {"t": "1.3", "q": "Which of the following is the correct sequence of the reflex arc of events set in motion by an environmental stimulus?", "c": ["Receptors, sensory neurons, interneurons, motor neurons", "Receptors, motor neurons, interneurons, sensory neurons", "Interneurons, receptors, sensory neurons, motor neurons", "Receptors, sensory neurons, motor neurons, interneurons"], "a": 0, "e": "A receptor detects the stimulus, sensory neurons carry it to the spinal cord, interneurons connect it, and motor neurons carry the response out to the muscle."}, {"t": "1.3", "q": "Information is relayed to the spinal cord or the brain by which of the following?", "c": ["sensory neurons", "dopamine neurons", "refractory neurons", "motor neurons"], "a": 0, "e": "Sensory (afferent) neurons carry information in from the body to the central nervous system. Motor neurons carry commands out."}, {"t": "1.3", "q": "Increasing the strength of a stimulus beyond the threshold does not make a neuron’s action potential any stronger. This illustrates", "c": ["reuptake", "the all-or-none principle", "the refractory period", "depolarization"], "a": 1, "e": "A neuron either fires completely or not at all. A stronger stimulus makes neurons fire more often, not harder."}, {"t": "1.3", "q": "After finishing a marathon, Rosa feels a “runner’s high” and barely notices the pain in her feet. Which of the following neurotransmitters is most responsible?", "c": ["glutamate", "acetylcholine", "substance P", "endorphins"], "a": 3, "e": "Endorphins are the body’s natural painkillers and are linked to pain relief and pleasure. Substance P is involved in sending pain signals, not blocking them."}, {"t": "1.3", "q": "Which of the following correctly pairs a psychoactive drug with its classification?", "c": ["Alcohol – stimulant", "Heroin – opioid", "Caffeine – depressant", "Marijuana – stimulant"], "a": 1, "e": "Heroin is an opioid. Alcohol is a depressant, caffeine is a stimulant, and marijuana is classified as a hallucinogen."}, {"t": "1.4", "q": "Damage to a small part of the occipital lobe would most likely result in a", "c": ["speech deficit", "visual deficit", "motor deficit", "hearing loss"], "a": 1, "e": "The occipital lobe, at the back of the brain, holds the visual cortex."}, {"t": "1.4", "q": "A patient whose corpus callosum has been severed is shown a picture of a key only in her left visual field. She will most likely be able to", "c": ["pick out the key by touch with her left hand", "say the word “key” out loud", "pick out the key by touch with her right hand", "neither name the key nor pick it out"], "a": 0, "e": "The left visual field goes to the right hemisphere, which controls the left hand. The right hemisphere usually cannot produce speech, so she can point but not name it."}, {"t": "1.4", "q": "Although his parents repeatedly warn him about the dangers of texting while driving, seventeen-year-old Marco continues to do so. Which of the following most likely explains Marco’s persistence?", "c": ["Authoritative parenting style", "High level of the Big Five trait of neuroticism", "Incomplete frontal lobe development", "Narcissistic personality disorder"], "a": 2, "e": "The prefrontal cortex, which handles judgment and impulse control, is not fully developed until the mid-20s."}, {"t": "1.4", "q": "Damage to the somatosensory cortex in the parietal lobe would most likely affect a person’s", "c": ["balance", "sense of touch", "hunger and thirst", "ability to form new memories"], "a": 1, "e": "The somatosensory cortex, at the front of the parietal lobe, processes touch, pressure, and temperature from the body."}, {"t": "1.5", "q": "In adult humans, which of the following is typically true of REM sleep?", "c": ["It is correlated with dreaming.", "It alternates with NREM sleep in 30-minute cycles.", "It occurs during the first half of an individual’s sleep cycle.", "It involves decreased blood pressure and heart rate."], "a": 0, "e": "Vivid dreaming typically happens in REM sleep. Sleep cycles are about 90 minutes, and REM periods get longer later in the night."}, {"t": "1.6", "q": "A reason that one typically does not notice a blind spot in the visual field is that", "c": ["the blind spot is very small, and no visual stimuli are likely to be so small that the blind spot completely obscures them", "most visual stimuli affect only one visual hemisphere, and one hemisphere can cover for the other", "visual stimuli usually affect the occipital cortex in both hemispheres", "the brain fills in missing information so there is no awareness that the visual field is incomplete"], "a": 3, "e": "There are no receptor cells where the optic nerve leaves the eye. The brain fills in the gap using information from the surrounding area and the other eye."}]}, {"title": "Unit 2: Cognition", "stim": "", "qs": [{"t": "2.1", "q": "Climbing an irregular set of stairs is more difficult for an individual who wears a patch over one eye primarily because", "c": ["some depth perception is lost", "half of the visual field is missing", "the ability to perceive interposition is lost", "the patch disrupts the functioning of the vestibular system"], "a": 0, "e": "Binocular cues (retinal disparity and convergence) need both eyes. Interposition is a monocular cue, so it still works with one eye."}, {"t": "2.1", "q": "Participants giving directions to a stranger fail to notice when, after a brief interruption, the stranger is replaced by a different person. This demonstrates", "c": ["the cocktail party effect", "change blindness", "perceptual set", "retinal disparity"], "a": 1, "e": "Change blindness is failing to notice changes in the environment, a type of inattention."}, {"t": "2.2", "q": "Sam assumes that a quiet man who wears glasses and reads poetry is more likely to be a literature professor than a truck driver, even though there are far more truck drivers. Sam is using", "c": ["the availability heuristic", "an algorithm", "the representativeness heuristic", "framing"], "a": 2, "e": "The representativeness heuristic judges by how well someone matches a prototype and ignores base rates."}, {"t": "2.2", "q": "Patients are more likely to choose a surgery when told it has a “90 percent survival rate” than when told it has a “10 percent death rate.” This illustrates", "c": ["belief perseverance", "framing", "the gambler’s fallacy", "priming"], "a": 1, "e": "Framing is how the way a question or choice is worded changes decisions, even when the facts are the same."}, {"t": "2.2", "q": "Asked to list as many uses for a paper clip as possible, Tasha comes up with 25 different ideas. This task is designed to measure", "c": ["convergent thinking", "functional fixedness", "divergent thinking", "an algorithm"], "a": 2, "e": "Divergent thinking produces many possible answers and is linked to creativity. Convergent thinking narrows to one correct answer."}, {"t": "2.3", "q": "A sudden inability to remember how to tie a certain kind of knot indicates a deficit in which kind of memory?", "c": ["Declarative", "Semantic", "Episodic", "Procedural"], "a": 3, "e": "Procedural memory is implicit memory for skills and how to do things. Declarative (semantic and episodic) memory is for facts and events."}, {"t": "2.4", "q": "Marisol remembers vocabulary words better when she connects each word’s meaning to things she already knows than when she simply repeats the words aloud. This best supports the idea that", "c": ["shallow processing leads to better memory than deep processing", "proactive interference improves encoding", "elaborative rehearsal leads to better memory than maintenance rehearsal", "the primacy effect is stronger than the recency effect"], "a": 2, "e": "Linking new information to meaning and existing knowledge (elaborative rehearsal, deep processing) produces stronger memories than repetition."}, {"t": "2.5", "q": "A teacher flashes a grid of 12 letters on a screen for a fraction of a second. If a tone right afterward tells students which row to report, they can report most of that row, but the ability fades within a second. This demonstrates", "c": ["working memory", "long-term potentiation", "procedural memory", "iconic memory"], "a": 3, "e": "Iconic memory is visual sensory memory. It holds a nearly complete picture, but only for a fraction of a second."}, {"t": "2.5", "q": "The brain scans of people with amnesia are most likely to show damage to the", "c": ["hippocampus", "hypothalamus", "medulla", "cerebellum"], "a": 0, "e": "The hippocampus helps process explicit memories for storage. Damage often causes trouble forming new memories."}, {"t": "2.6", "q": "Metacognition refers to", "c": ["amnesia", "artificial intelligence", "thinking without theory", "thinking about thinking"], "a": 3, "e": "Metacognition is thinking about your own thinking, such as judging how well you know something."}, {"t": "2.6", "q": "Deshawn studies for his biology test in the same classroom where he will take the test because he thinks it will help him remember. Which concept supports his decision?", "c": ["state-dependent memory", "context-dependent memory", "mood-congruent memory", "the primacy effect"], "a": 1, "e": "Context-dependent memory: retrieval is easier in the same setting where the information was encoded."}, {"t": "2.7", "q": "Mary is introduced to three new people at a party. Later, however, she cannot remember the names of any of her new acquaintances, even though she remembers what she ate, her old friends who were there, and the address of the host. What may account for Mary’s inability to remember these individuals’ names?", "c": ["She processed them into long-term memory, and they are no longer accessible from short-term memory.", "There were many activities at the party. She probably exceeded the capacity of her long-term memory.", "She never encoded the names into long-term memory.", "She experienced a failure of her echoic memory."], "a": 2, "e": "Encoding failure: she never paid enough attention to the names to move them into long-term memory. Long-term memory capacity is essentially unlimited."}, {"t": "2.7", "q": "Many participants in a study of memory were led to falsely believe that they were lost in a shopping mall as a young child. What memory construction error was demonstrated by the researchers’ findings?", "c": ["Source amnesia", "Misinformation effect", "Context-dependent memory", "Confirmation bias"], "a": 1, "e": "Misleading information supplied after the fact was built into participants’ memories, creating a false memory. That is the misinformation effect."}, {"t": "2.8", "q": "A college entrance test that accurately forecasts students’ future college grades is said to have high", "c": ["test-retest reliability", "standardization", "split-half reliability", "predictive validity"], "a": 3, "e": "Predictive validity is how well a test predicts the behavior it is designed to predict. Reliability is about consistency, not accuracy."}, {"t": "RM", "q": "Research finds that, in general, the higher an incoming college student scores on an aptitude test, the higher the student’s college grade point average (GPA). Which of the following best describes this relationship?", "c": ["A bimodal distribution", "A normal distribution", "A skewed distribution", "A positive correlation"], "a": 3, "e": "Both variables rise together, so the relationship is a positive correlation. The other choices describe the shape of a single distribution."}]}];
+var SETS3=[{"title": "Unit 1: Biological Bases of Behavior", "stim": "", "qs": [{"t": "1.1", "q": "Which of the following research findings supports a strong biological basis for behavior?", "c": ["Presenting a loud sound just before presenting a neutral stimulus eventually produces fear of the neutral stimulus.", "Including misinformation in a question about an event decreases the accuracy of memory for the event.", "Observing an aggressive model leads to aggressive behavior by the observer.", "Identical twins who are reared apart have similar levels of intelligence."], "a": 3, "e": "Identical twins share all their genes. If they are similar even when raised in different homes, genes likely play a strong role. The other choices are learning or memory effects."}, {"t": "1.1", "q": "Which of the following research designs would best help separate the effects of genes from the effects of environment on a trait?", "c": ["Surveying families about their daily habits", "Comparing adopted children with both their biological and adoptive parents", "Conducting a case study of one gifted child", "Comparing children of different ages at one point in time"], "a": 1, "e": "Adoption studies compare children to the parents who gave them genes and the parents who gave them an environment."}, {"t": "1.2", "q": "Which of the following correctly pairs subdivisions within the major divisions of the human nervous system?", "c": ["Somatic . . endocrine and exocrine", "Central . . somatic and sympathetic", "Autonomic . . sympathetic and parasympathetic", "Peripheral . . central nervous system and the spinal cord"], "a": 2, "e": "The autonomic nervous system divides into the sympathetic (arousing) and parasympathetic (calming) systems."}, {"t": "1.2", "q": "After eating a large holiday dinner, Jordan feels full and loses interest in dessert. Which of the following hormones most directly signals this feeling of fullness?", "c": ["leptin", "ghrelin", "melatonin", "adrenaline"], "a": 0, "e": "Leptin signals fullness (satiety). Ghrelin signals hunger, melatonin regulates sleep, and adrenaline drives fight-or-flight."}, {"t": "1.3", "q": "Dopamine, norepinephrine, and acetylcholine are all", "c": ["hormones excreted by the endocrine glands", "secretions of the exocrine glands", "drugs used in the therapeutic treatment of memory disorders", "neurotransmitters that excite or inhibit a neural signal across a synapse"], "a": 3, "e": "All three are neurotransmitters, the chemical messengers that cross the synapse between neurons."}, {"t": "1.3", "q": "A medication that blocks the reuptake of serotonin would most likely", "c": ["decrease the amount of serotonin in the synapse", "keep serotonin in the synapse longer", "prevent neurons from firing action potentials", "block serotonin from reaching its receptors"], "a": 1, "e": "Reuptake is the sending neuron reabsorbing a neurotransmitter. Blocking it leaves more serotonin in the synapse for longer, an agonist effect."}, {"t": "1.3", "q": "Which of the following best describes the function of glial cells?", "c": ["They carry messages from the brain to the muscles.", "They support, nourish, and protect neurons.", "They release hormones into the bloodstream.", "They detect light and sound energy."], "a": 1, "e": "Glial cells are support cells for neurons. Motor neurons carry messages to muscles, and endocrine glands release hormones."}, {"t": "1.3", "q": "Which neurotransmitter is the brain’s major excitatory neurotransmitter and, in excess, can overstimulate the brain and contribute to migraines or seizures?", "c": ["GABA", "serotonin", "endorphins", "glutamate"], "a": 3, "e": "Glutamate is the main excitatory neurotransmitter and is involved in memory. GABA is the main inhibitory neurotransmitter."}, {"t": "1.4", "q": "A participant in a study of music perception listens to music with electrodes attached to her scalp while data are collected on the activity of her brain. This technique is called", "c": ["electroencephalography (EEG)", "computed tomography (CT)", "positron-emission tomography (PET)", "functional magnetic resonance imaging (fMRI)"], "a": 0, "e": "An EEG records the brain’s electrical activity through electrodes placed on the scalp."}, {"t": "1.4", "q": "People who have experienced severe damage to the frontal lobe of the brain seldom regain their ability to", "c": ["make and carry out plans", "recognize visual patterns", "process auditory information", "integrate their multiple personalities"], "a": 0, "e": "The frontal lobe (prefrontal cortex) handles planning, judgment, and decision-making. Visual patterns are processed in the occipital lobe and sound in the temporal lobe."}, {"t": "1.4", "q": "After a stroke, Mr. Lee speaks fluently, but his sentences make little sense and he has trouble understanding what others say. The stroke most likely damaged", "c": ["Broca’s area", "the cerebellum", "the medulla", "Wernicke’s area"], "a": 3, "e": "Wernicke’s area (temporal lobe) handles understanding language. Broca’s area damage impairs producing speech, while comprehension stays intact."}, {"t": "1.4", "q": "Which of the following brain structures regulates hunger, thirst, and body temperature and controls the pituitary gland?", "c": ["hypothalamus", "thalamus", "hippocampus", "reticular activating system"], "a": 0, "e": "The hypothalamus keeps the body in balance and links the nervous system to the endocrine system through the pituitary gland."}, {"t": "1.5", "q": "Rafael has a sleep disorder for which he takes medically prescribed amphetamines. For which of the following sleep disorders is Rafael most likely being treated?", "c": ["Sleep apnea", "Narcolepsy", "Insomnia", "Circadian rhythm sleep disorder"], "a": 1, "e": "Narcolepsy causes sudden attacks of sleep during the day. Stimulants such as amphetamines help the person stay awake."}, {"t": "1.5", "q": "Which of the following is most characteristic of NREM-3 sleep?", "c": ["It includes rapid eye movements and vivid dreams.", "It is the lightest stage, and a person is easily awakened.", "It is deep sleep from which a person is hardest to wake.", "It is when the body’s large muscles are paralyzed."], "a": 2, "e": "NREM-3 is the deepest stage of sleep, and sleepers are hardest to wake. Rapid eye movements, vivid dreams, and muscle paralysis belong to REM."}, {"t": "1.6", "q": "Neema is training to be a research assistant at a nature preserve. Part of the training involves identifying the color of migrating butterflies’ wings. However, Neema has recently sustained damage to her fovea. Which of the following would predict that she will likely struggle with the training?", "c": ["Selective attention", "Schema", "Trichromatic theory", "Gestalt theory"], "a": 2, "e": "The fovea is packed with cones, which detect color. The trichromatic theory explains color vision through three types of cones."}]}, {"title": "Unit 2: Cognition", "stim": "", "qs": [{"t": "2.1", "q": "In a photograph of railroad tracks, the two rails appear to come together in the distance, which helps Maria judge depth. This monocular depth cue is", "c": ["linear perspective", "relative clarity", "retinal disparity", "convergence"], "a": 0, "e": "Linear perspective: parallel lines appear to meet in the distance. Retinal disparity and convergence are binocular cues."}, {"t": "2.1", "q": "Ava holds a finger close to her face and closes one eye, then the other, and the finger seems to jump back and forth. Her brain uses this difference between the two eyes’ images to judge", "c": ["depth, through retinal disparity", "depth, through interposition", "color, through opponent processes", "motion, through convergence"], "a": 0, "e": "Retinal disparity is a binocular cue. The closer an object is, the more the two eyes’ images differ."}, {"t": "2.2", "q": "Kendra continues to believe that a classmate stole her calculator, even after the calculator is found in her own backpack. This best illustrates", "c": ["the representativeness heuristic", "functional fixedness", "belief perseverance", "hindsight bias"], "a": 2, "e": "Belief perseverance is holding on to a belief even after the evidence for it has been discredited."}, {"t": "2.2", "q": "After hours of struggling with a puzzle, Imani suddenly sees the solution while taking a shower. This sudden realization is an example of", "c": ["an algorithm", "insight", "a fixed mindset", "the availability heuristic"], "a": 1, "e": "Insight is a sudden “aha!” realization of a solution, as opposed to working step by step with an algorithm."}, {"t": "2.3", "q": "Short-term memory is best described in which of the following ways?", "c": ["memory of how to perform an activity, such as riding a bike", "memory of facts and general knowledge", "memory that can hold only a small amount of information", "memory of specific events"], "a": 2, "e": "Short-term memory holds a small amount of information for a short time. The other choices describe procedural, semantic, and episodic memory."}, {"t": "2.4", "q": "Which of the following increases the chance that an individual will remember a telephone number that has been called several times within a short period?", "c": ["Spacing", "Retrieval", "Rehearsal", "Free recall"], "a": 2, "e": "Repeating the number (maintenance rehearsal) keeps it active in short-term memory."}, {"t": "2.4", "q": "When Judy is asked how many windows are in her home, she figures out the exact answer by mentally walking through her house and taking a count. This retrieval technique relies most heavily on", "c": ["echoic memory", "iconic memory", "imagery", "rehearsal"], "a": 2, "e": "Judy is picturing her house in her mind, so she is relying on visual imagery. Iconic memory lasts less than a second."}, {"t": "2.4", "q": "Instead of trying to memorize the digits 1-4-9-2-1-7-7-6 one at a time, Owen remembers them as “1492” and “1776.” He is using", "c": ["the method of loci", "maintenance rehearsal", "the testing effect", "chunking"], "a": 3, "e": "Chunking groups information into meaningful units, so eight digits become two items."}, {"t": "2.5", "q": "The process by which a new memory becomes stable and long-lasting, much of which happens during sleep, is called", "c": ["retrieval", "memory consolidation", "chunking", "the serial position effect"], "a": 1, "e": "Consolidation stabilizes memories for long-term storage, and sleep plays a major role in it."}, {"t": "2.6", "q": "If Juan tried to learn a long list of words, he would be most likely to forget words that", "c": ["appeared early in the list", "appeared near the end of the list", "appeared in the middle of the list", "were very unlike the rest of the words"], "a": 2, "e": "Serial position effect: early items are remembered (primacy) and so are late items (recency), but middle items are forgotten most."}, {"t": "2.6", "q": "When Lois looks at her wedding pictures, she has vivid memories of the early years of her marriage. The pictures serve as", "c": ["encoding devices", "iconic memories", "implicit memories", "retrieval cues"], "a": 3, "e": "Retrieval cues are reminders linked to a memory that help bring it back."}, {"t": "2.7", "q": "The feeling that you know someone’s name, but cannot quite recall it, is an example of", "c": ["the tip-of-the-tongue phenomenon", "the serial position effect", "state-dependent memory", "retrograde amnesia"], "a": 0, "e": "Tip-of-the-tongue is a retrieval failure: the memory is stored, but you can’t pull it out right now."}, {"t": "2.7", "q": "After learning his new locker combination, Tyler can no longer remember his old one. This is an example of", "c": ["proactive interference", "anterograde amnesia", "source amnesia", "retroactive interference"], "a": 3, "e": "Retroactive interference: new learning (retro = backward) disrupts recall of older information."}, {"t": "2.8", "q": "Malik believes his intelligence can grow if he works hard and learns from his mistakes. According to Carol Dweck, Malik has", "c": ["a fixed mindset", "a growth mindset", "stereotype threat", "crystallized intelligence"], "a": 1, "e": "A growth mindset is the belief that abilities can be developed with effort. A fixed mindset sees them as unchangeable."}, {"t": "2.8", "q": "A teacher gives a test designed to measure what students learned during a unit on memory. This test is best described as", "c": ["an achievement test", "an aptitude test", "a measure of fluid intelligence", "a projective test"], "a": 0, "e": "Achievement tests measure what you have already learned. Aptitude tests predict future ability to learn."}]}];
+
+// ---------- build ----------
+function TL(t){return t==='RM'?TOPIC_NAMES[t]:'Topic '+t+' '+TOPIC_NAMES[t];}
+var LET='ABCD', form=document.getElementById('quiz'), all=[], n=0, picks={}, graded=false, curTest=0;
+var TESTS=[
+ {title:'Practice Test 1',sets:SETS,howto:['30 AP-style questions covering Unit 1 (Topics 1.1-1.6), Unit 2 (Topics 2.1-2.8), and research methods.','Questions come in sets: each scenario or study is followed by several questions about it, just like the AP exam.']},
+ {title:'Practice Test 2',sets:SETS2,howto:['30 questions written in the same format as the Semester Final: 15 from Unit 1, then 15 from Unit 2.','Each question stands on its own, just like the questions on your final.']},
+ {title:'Practice Test 3',sets:SETS3,howto:['30 more questions in the Semester Final format: 15 from Unit 1, then 15 from Unit 2.','Each question stands on its own, just like the questions on your final.']}
+];
+var HOWTO_COMMON=['Click the answer you think is best. You can change your answer any time before you check your score.','When you finish, click <b>Check My Answers</b> to see your score, the topics to review, and an explanation of the correct answer for every question you missed.','Pace yourself like the AP exam: about <b>36 minutes</b> for 30 questions (72 seconds each).'];
+function buildTest(k){
+  curTest=k; var T=TESTS[k];
+  form.innerHTML=''; all=[]; n=0; picks={}; graded=false; form.classList.remove('graded');
+  var r=document.getElementById('results'); r.className=''; r.innerHTML='';
+  document.getElementById('scoreMini').textContent=''; document.getElementById('warn').textContent='';
+  var btn=document.getElementById('checkBtn'); btn.innerHTML='&#127873; Check My Answers'; btn.classList.remove('green'); btn.dataset.confirm='';
+  document.getElementById('qtitle').innerHTML=['&#127876;','&#127873;','&#11088;'][k]+' '+T.title;
+  document.getElementById('howto').innerHTML=T.howto.concat(HOWTO_COMMON).map(function(x){return '<li>'+x+'</li>';}).join('');
+  document.querySelectorAll('#testtabs a').forEach(function(a,i){a.classList.toggle('on',i===k);});
+  T.sets.forEach(function(s){
+    var first=n+1, last=n+s.qs.length, sec=document.createElement('section'); sec.className='set';
+    var h='<h3>&#10052; '+s.title+'</h3>'+(s.stim?'<p class="refer">Questions '+first+' through '+last+' refer to the following.</p><div class="stim">'+s.stim+'</div>':'<p class="refer">Questions '+first+' through '+last+'</p>');
+    s.qs.forEach(function(q){
+      n++; q.n=n; all.push(q);
+      h+='<div class="q" id="q'+n+'"><p class="stem"><span class="num">'+n+'</span>'+q.q+'</p><div class="choices" role="radiogroup" aria-label="Question '+n+'">';
+      q.c.forEach(function(c,i){h+='<button type="button" class="choice" role="radio" aria-checked="false" data-q="'+(n-1)+'" data-i="'+i+'"><span class="let">'+LET[i]+'</span><span>'+c+'</span></button>';});
+      h+='</div><div class="fb" id="fb'+n+'"></div></div>';
+    });
+    sec.innerHTML=h; form.appendChild(sec);
+  });
+  document.getElementById('answered').textContent='0';
+}
+buildTest(0);
+
+function countAnswered(){var k=Object.keys(picks).length;document.getElementById('answered').textContent=k;return k;}
+form.addEventListener('click',function(e){
+  var b=e.target.closest('.choice'); if(!b||graded) return;
+  var qi=+b.dataset.q; picks[qi]=+b.dataset.i;
+  b.parentNode.querySelectorAll('.choice').forEach(function(x){var on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-checked',on);});
+  countAnswered(); document.getElementById('warn').textContent='';
+});
+
+document.getElementById('checkBtn').addEventListener('click',function(){
+  if(graded){reset();return;}
+  var k=countAnswered();
+  if(k<all.length){
+    var miss=all.filter(function(q,i){return !(i in picks)}).map(function(q){return q.n});
+    if(!this.dataset.confirm){
+      this.dataset.confirm='1';
+      document.getElementById('warn').innerHTML='You have '+(all.length-k)+' unanswered question'+(all.length-k>1?'s':'')+' ('+miss.join(', ')+'). Click the button again to check anyway, or <a href="#q'+miss[0]+'">jump to question '+miss[0]+'</a>.';
+      return;
+    }
+  }
+  grade();
+});
+
+function grade(){
+  graded=true; form.classList.add('graded');
+  var right=0, byTopic={}, missed=[];
+  all.forEach(function(q,i){
+    var p=picks[i], ok=p===q.a, fb=document.getElementById('fb'+q.n);
+    byTopic[q.t]=byTopic[q.t]||[0,0]; byTopic[q.t][1]++;
+    var btns=document.querySelectorAll('#q'+q.n+' .choice');
+    btns.forEach(function(b,j){b.classList.remove('sel'); if(j===q.a) b.classList.add('right'); else if(j===p) b.classList.add('wrong');});
+    if(ok){right++;byTopic[q.t][0]++;fb.className='fb show good';fb.innerHTML='&#9989; Correct! <span class="tp">('+TL(q.t)+')</span>';}
+    else{missed.push(q);
+      fb.className='fb show miss';
+      fb.innerHTML=(p===undefined?'&#10060; Not answered.':'&#10060; You chose <b>'+LET[p]+'</b>.')+' The correct answer is <b>'+LET[q.a]+': '+q.c[q.a]+'</b><br>'+q.e+'<br><span class="tp">Review: <a href="#t'+q.t.replace('.','')+'">'+TL(q.t)+'</a></span>';}
+  });
+  var pct=Math.round(100*right/all.length), msg;
+  if(pct>=90) msg='&#127775; Outstanding! You are ready for the final.';
+  else if(pct>=80) msg='&#127876; Great work! Review the few you missed and you\'re set.';
+  else if(pct>=70) msg='&#127873; Solid start. Go back over the topics in red below.';
+  else msg='&#10052; Keep at it! Revisit the Study Guide for the topics in red, then try again.';
+  var chips=Object.keys(byTopic).sort().map(function(t){var v=byTopic[t];return '<span class="'+(v[0]===v[1]?'t-ok':'t-miss')+'">'+(t==='RM'?'':t+' ')+TOPIC_NAMES[t]+': '+v[0]+'/'+v[1]+'</span>';}).join('');
+  var list=missed.length?'<div class="missed"><b>Questions to review:</b> '+missed.map(function(q){return '<a href="#q'+q.n+'">#'+q.n+'</a>';}).join(', ')+'</div>':'';
+  var r=document.getElementById('results');
+  r.innerHTML='<div class="big">'+right+' / '+all.length+'</div><div style="font-size:20px;color:var(--muted)">'+pct+'%</div><div class="msg">'+msg+'</div><b>Score by topic</b><div class="topics">'+chips+'</div>'+list;
+  r.classList.add('show');
+  document.getElementById('scoreMini').textContent='Score: '+right+'/'+all.length+' ('+pct+'%)';
+  var btn=document.getElementById('checkBtn'); btn.innerHTML='&#8635; Try Again'; btn.classList.add('green'); btn.dataset.confirm='';
+  document.getElementById('warn').textContent='';
+  r.scrollIntoView();
+}
+
+function reset(){
+  graded=false; picks={}; form.classList.remove('graded');
+  document.querySelectorAll('.choice').forEach(function(b){b.className='choice';b.setAttribute('aria-checked','false');});
+  document.querySelectorAll('.fb').forEach(function(f){f.className='fb';f.innerHTML='';});
+  var r=document.getElementById('results'); r.className=''; r.innerHTML='';
+  document.getElementById('scoreMini').textContent='';
+  var btn=document.getElementById('checkBtn'); btn.innerHTML='&#127873; Check My Answers'; btn.classList.remove('green');
+  countAnswered(); document.getElementById('quizView').scrollIntoView();
+}
+
+
+// ---------- views: study guide <-> practice test ----------
+function showView(){
+  var h=location.hash, pm=h.match(/^#practice([23])?$/), quiz=(!!pm||/^#q\d+$/.test(h)||h==='#results');
+  if(pm){var k=pm[1]?+pm[1]-1:0; if(k!==curTest) buildTest(k);}
+  document.getElementById('guideView').hidden=quiz;
+  document.getElementById('quizView').hidden=!quiz;
+  var el=pm?document.getElementById('quizView'):(h?document.querySelector(h):null);
+  if(el) el.scrollIntoView(); else if(quiz) document.getElementById('quizView').scrollIntoView();
+}
+window.addEventListener('hashchange',showView);
+showView();
+</script>
+</body>
+</html>
